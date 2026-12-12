@@ -518,6 +518,7 @@
     const mailboxCount = document.getElementById("mailbox-count");
     const mailboxEnvelopes = document.getElementById("mailbox-envelopes");
     const mailboxToggleBtn = document.getElementById("mailbox-toggle-btn");
+    const mailboxRefreshBtn = document.getElementById("mailbox-refresh-btn");
 
     function loadLetters() {
       try {
@@ -531,6 +532,24 @@
 
     let letters = loadLetters();
     let mailboxOpen = true;
+
+    async function syncLettersFromCloud() {
+      if (!window.Retla.cloud || !window.Retla.cloud.isEnabled()) return;
+      try {
+        const remote = await window.Retla.cloud.fetchLetters();
+        if (Array.isArray(remote)) {
+          letters = remote;
+          try {
+            localStorage.setItem(LETTERS_KEY, JSON.stringify(letters.slice(0, 60)));
+          } catch (e) {
+            // ignore
+          }
+          renderMailbox();
+        }
+      } catch (err) {
+        // Keep local cache if offline
+      }
+    }
 
     function renderMailbox() {
       if (mailboxCount) mailboxCount.textContent = String(letters.length);
@@ -569,6 +588,12 @@
       });
     }
 
+    if (mailboxRefreshBtn) {
+      mailboxRefreshBtn.addEventListener("click", function () {
+        syncLettersFromCloud();
+      });
+    }
+
     if (mailboxToggleBtn && mailboxEnvelopes) {
       mailboxToggleBtn.addEventListener("click", function () {
         mailboxOpen = !mailboxOpen;
@@ -579,7 +604,7 @@
     }
 
     if (letterForm) {
-      letterForm.addEventListener("submit", function (e) {
+      letterForm.addEventListener("submit", async function (e) {
         e.preventDefault();
         const author = letterAuthor.value.trim();
         const subject = letterSubject.value.trim();
@@ -588,17 +613,18 @@
 
         const now = new Date();
         const dateStr = now.toLocaleDateString("tr-TR", { day: "numeric", month: "long", year: "numeric" });
-
-        letters.unshift({
+        const newLetter = {
           id: "letter-" + Date.now(),
           author: author,
           subject: subject,
           body: body,
           date: dateStr
-        });
+        };
+
+        letters.unshift(newLetter);
 
         try {
-          localStorage.setItem(LETTERS_KEY, JSON.stringify(letters.slice(0, 40)));
+          localStorage.setItem(LETTERS_KEY, JSON.stringify(letters.slice(0, 60)));
         } catch (err) {
           // ignore
         }
@@ -622,11 +648,24 @@
 
         if (letterSentMsg) {
           letterSentMsg.textContent = "✦ Mektubun mühürlenip posta kutusuna bırakıldı!";
+        }
+
+        if (window.Retla.cloud && window.Retla.cloud.isEnabled()) {
+          try {
+            await window.Retla.cloud.insertLetter(newLetter);
+            await syncLettersFromCloud();
+          } catch (err) {
+            if (letterSentMsg) letterSentMsg.textContent = "Mektup yerel olarak kaydedildi (bağlantı tekrar denenebilir).";
+          }
+        }
+
+        if (letterSentMsg) {
           setTimeout(function () { letterSentMsg.textContent = ""; }, 4200);
         }
       });
     }
 
     renderMailbox();
+    syncLettersFromCloud();
   });
 })();

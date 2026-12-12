@@ -25,6 +25,7 @@
     const undoBtn = document.getElementById("sheep-undo");
     const clearBtn = document.getElementById("sheep-clear");
     const eraserBtn = document.getElementById("sheep-eraser");
+    const refreshBtn = document.getElementById("sheep-refresh-btn");
     const colorBtns = document.querySelectorAll(".sheep-color");
 
     if (!canvas || !gallery) return;
@@ -143,6 +144,24 @@
 
     let flock = loadFlock();
 
+    async function syncFlockFromCloud() {
+      if (!window.Retla.cloud || !window.Retla.cloud.isEnabled()) return;
+      try {
+        const remote = await window.Retla.cloud.fetchSheep();
+        if (Array.isArray(remote)) {
+          flock = remote;
+          try {
+            localStorage.setItem(FLOCK_KEY, JSON.stringify(flock.slice(0, 60)));
+          } catch (e) {
+            // ignore
+          }
+          renderFlock();
+        }
+      } catch (err) {
+        // Keep cached flock if offline
+      }
+    }
+
     function renderFlock() {
       if (countEl) countEl.textContent = String(flock.length);
       if (flock.length === 0) {
@@ -166,17 +185,28 @@
         .join("");
     }
 
+    if (refreshBtn) {
+      refreshBtn.addEventListener("click", function () {
+        syncFlockFromCloud();
+      });
+    }
+
     if (form) {
-      form.addEventListener("submit", function (e) {
+      form.addEventListener("submit", async function (e) {
         e.preventDefault();
         if (!hasDrawn) return;
         const author = (authorInput && authorInput.value.trim()) || "İsimsiz Çizer";
         const note = (noteInput && noteInput.value.trim()) || "Benim koyunum";
-        const dataUrl = canvas.toDataURL("image/png");
+        // Compact WebP if supported, fallback to PNG (fast cloud upload)
+        let dataUrl = canvas.toDataURL("image/webp", 0.85);
+        if (!dataUrl || dataUrl.indexOf("data:image/webp") !== 0) {
+          dataUrl = canvas.toDataURL("image/png");
+        }
 
-        flock.unshift({ author: author, note: note, img: dataUrl });
+        const newSheep = { author: author, note: note, img: dataUrl };
+        flock.unshift(newSheep);
         try {
-          localStorage.setItem(FLOCK_KEY, JSON.stringify(flock.slice(0, 24)));
+          localStorage.setItem(FLOCK_KEY, JSON.stringify(flock.slice(0, 60)));
         } catch (err) {
           // ignore
         }
@@ -185,13 +215,24 @@
         if (noteInput) noteInput.value = "";
         resetCanvas();
         renderFlock();
+
         if (window.Retla.leaderboard && typeof window.Retla.leaderboard.recordSheep === "function") {
           window.Retla.leaderboard.recordSheep(author, note, dataUrl);
+        }
+
+        if (window.Retla.cloud && window.Retla.cloud.isEnabled()) {
+          try {
+            await window.Retla.cloud.insertSheep(newSheep);
+            await syncFlockFromCloud();
+          } catch (err) {
+            // already rendered locally
+          }
         }
       });
     }
 
     resetCanvas();
     renderFlock();
+    syncFlockFromCloud();
   });
 })();

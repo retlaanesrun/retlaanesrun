@@ -66,12 +66,33 @@
   let board = loadBoard();
   let active = loadActiveProfile();
 
-  function saveAll() {
+  function saveAll(changedEntry) {
     try {
-      localStorage.setItem(BOARD_KEY, JSON.stringify(board.slice(0, 40)));
+      localStorage.setItem(BOARD_KEY, JSON.stringify(board.slice(0, 60)));
       localStorage.setItem(PROFILE_KEY, JSON.stringify(active));
     } catch (e) {
       // ignore
+    }
+    if (changedEntry && window.Retla.cloud && window.Retla.cloud.isEnabled()) {
+      window.Retla.cloud.upsertTraveler(changedEntry).catch(function () {});
+    }
+  }
+
+  async function syncBoardFromCloud() {
+    if (!window.Retla.cloud || !window.Retla.cloud.isEnabled()) return;
+    try {
+      const remote = await window.Retla.cloud.fetchTravelers();
+      if (Array.isArray(remote)) {
+        board = remote;
+        try {
+          localStorage.setItem(BOARD_KEY, JSON.stringify(board.slice(0, 60)));
+        } catch (e) {
+          // ignore
+        }
+        renderLeaderboard();
+      }
+    } catch (err) {
+      // keep cached board
     }
   }
 
@@ -221,7 +242,7 @@
       if (!active.nickname) return;
       const entry = findOrCreateEntry(active.nickname);
       if (!entry.puzzles.includes(puzzleKey)) entry.puzzles.push(puzzleKey);
-      saveAll();
+      saveAll(entry);
       renderLeaderboard();
     },
     recordTetrisScore: function (score) {
@@ -229,7 +250,7 @@
       const entry = findOrCreateEntry(active.nickname);
       if (score > (entry.tetrisBestScore || 0)) {
         entry.tetrisBestScore = score;
-        saveAll();
+        saveAll(entry);
         renderLeaderboard();
       }
     },
@@ -238,7 +259,7 @@
       const entry = findOrCreateEntry(active.nickname);
       if (placedCount > (entry.packingBest || 0)) entry.packingBest = placedCount;
       if (solved) entry.packingSolved = true;
-      saveAll();
+      saveAll(entry);
       renderLeaderboard();
     },
     recordNote: function (author, noteText) {
@@ -248,7 +269,7 @@
       const entry = findOrCreateEntry(nick);
       entry.note = (noteText || "").trim().slice(0, 140);
       active.note = entry.note;
-      saveAll();
+      saveAll(entry);
       renderLeaderboard();
     },
     recordSheep: function (author, noteText, dataUrl) {
@@ -258,7 +279,7 @@
       const entry = findOrCreateEntry(nick);
       entry.sheepImg = dataUrl;
       entry.sheepNote = (noteText || "").trim() || "Benim koyunum";
-      saveAll();
+      saveAll(entry);
       renderLeaderboard();
     }
   };
@@ -306,7 +327,7 @@
           // ignore
         }
 
-        saveAll();
+        saveAll(entry);
         syncFormsWithNickname();
         renderLeaderboard();
 
@@ -317,7 +338,15 @@
       });
     }
 
+    const lbRefreshBtn = document.getElementById("lb-refresh-btn");
+    if (lbRefreshBtn) {
+      lbRefreshBtn.addEventListener("click", function () {
+        syncBoardFromCloud();
+      });
+    }
+
     syncFormsWithNickname();
     renderLeaderboard();
+    syncBoardFromCloud();
   });
 })();

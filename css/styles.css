@@ -4191,3 +4191,11 @@ html[data-theme="day"] .footer-living-note {
     right: -12px;
   }
 }
+
+.mailbox-header-actions,
+.flock-head-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}

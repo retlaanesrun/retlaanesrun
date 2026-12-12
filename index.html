@@ -846,9 +846,12 @@
                 <h3>Gelen Mektuplar (<span id="mailbox-count">0</span>)</h3>
               </div>
             </div>
-            <button type="button" class="btn btn-ghost btn-sm" id="mailbox-toggle-btn" aria-expanded="true">
-              Posta Kutusunu Kapat
-            </button>
+            <div class="mailbox-header-actions">
+              <button type="button" class="mini-pill-btn" id="mailbox-refresh-btn" title="Yeni mektupları kontrol et">Yenile ↻</button>
+              <button type="button" class="btn btn-ghost btn-sm" id="mailbox-toggle-btn" aria-expanded="true">
+                Posta Kutusunu Kapat
+              </button>
+            </div>
           </div>
 
           <div class="mailbox-envelopes" id="mailbox-envelopes" aria-live="polite">
@@ -910,7 +913,10 @@
         </div>
 
         <div class="sheep-flock-head">
-          <span class="mono-xs">KOYUN SÜRÜSÜ (<span id="sheep-count">0</span> EŞSİZ ÇİZİM)</span>
+          <div class="flock-head-row">
+            <span class="mono-xs">KOYUN SÜRÜSÜ (<span id="sheep-count">0</span> EŞSİZ ÇİZİM)</span>
+            <button type="button" class="mini-pill-btn" id="sheep-refresh-btn" title="Yeni koyunları getir">Yenile ↻</button>
+          </div>
           <p>Her biri aynı istekten doğdu ama hiçbiri diğerinin aynısı değil.</p>
         </div>
         <div class="sheep-gallery" id="sheep-gallery" aria-live="polite"></div>
@@ -923,7 +929,10 @@
     <section class="section leaderboard-section" id="siralama">
       <div class="container">
         <div class="section-head">
-          <h2 class="section-title">Gezginler</h2>
+          <div class="flock-head-row">
+            <h2 class="section-title">Gezginler</h2>
+            <button type="button" class="mini-pill-btn" id="lb-refresh-btn" title="Sıralamayı yenile">Yenile ↻</button>
+          </div>
           <p class="section-subtitle">
             Kendine bir takma isim belirle; çözdüğün tüm bulmacalar, Tetris ve yapboz ilerlemen,
             bıraktığın not ve çizdiğin koyun resmi aynı kartta birleşip sıralamada yerini alsın.
@@ -1075,6 +1084,8 @@
 
   <!-- Scripts -->
   <script defer src="js/data.js"></script>
+  <script defer src="js/cloud-config.js"></script>
+  <script defer src="js/cloud.js"></script>
   <script defer src="js/sky.js"></script>
   <script defer src="js/garden.js"></script>
   <script defer src="js/wildlife.js"></script>
