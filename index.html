@@ -1,0 +1,1088 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="night">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>retlaanesrun — Nursena Alter</title>
+  <meta name="description" content="retlaanesrun.com — Nursena Alter'in kişisel dünyası: bulmacalar, tetris, sera, etimoloji, mektuplar ve Küçük Prens koyun atölyesi." />
+  <meta name="theme-color" content="#0c0a0e" />
+
+  <!-- Typography: Editorial Serif + Warm Humanist Sans + Cipher Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Living Celestial & Firefly Background Canvas -->
+  <canvas id="sky-canvas" aria-hidden="true"></canvas>
+
+  <!-- Subtle Aura Glow Controlled by the Color Prism -->
+  <div id="prism-aura" class="prism-aura" aria-hidden="true"></div>
+
+  <!-- Friends' Hand-Drawn Transparent Flower Garden Along Page Margins -->
+  <div id="garden-border-layer" class="garden-border-layer" aria-hidden="true"></div>
+
+  <!-- Top Navigation -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#top" class="brand-mark" id="header-brand" title="Tıklayarak aynadan oku">
+        <span class="brand-glyph" aria-hidden="true">✦</span>
+        <span class="brand-word" data-reversed="retlaanesrun" data-normal="nursena alter">retlaanesrun</span>
+        <span class="brand-tld">.com</span>
+      </a>
+
+      <nav class="site-nav" id="site-nav" aria-label="Ana menü">
+        <a href="#hakkimda">anesruN</a>
+        <a href="#bulmacalar">Bulmacalar</a>
+        <a href="#tetris">Tetris</a>
+        <a href="#sera">Seram</a>
+        <a href="#diller">Diller</a>
+        <a href="#etimoloji">Etimoloji</a>
+        <a href="#mektup">Mektup</a>
+        <a href="#koyun">Koyun Çiz</a>
+        <a href="#siralama">Gezginler</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="codex-pill" id="open-codex-btn" type="button" title="Açılan İçsel Keşif Soruları">
+          <span class="codex-dot" aria-hidden="true"></span>
+          <span>Keşifler: <strong id="codex-count">0</strong>/5</span>
+        </button>
+
+        <button class="icon-btn" id="wildlife-toggle" type="button" aria-label="Dolaşan hayvanları aç veya kapat" aria-pressed="true" title="Orman &amp; Deniz Canlıları (Tilki · At · Orka)">
+          <span aria-hidden="true">🦊</span>
+        </button>
+
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Gece / Gündüz temasını değiştir" title="Gece Gökyüzü / Gündüz Serası">
+          <span class="theme-icon-night" aria-hidden="true">☾</span>
+          <span class="theme-icon-day" aria-hidden="true">☀</span>
+        </button>
+
+        <button class="icon-btn nav-toggle" id="nav-toggle" type="button" aria-label="Menüyü aç" aria-expanded="false">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- =========================================================
+         HERO: THE MIRRORED OBSERVATORY
+    ========================================================== -->
+    <section class="hero section">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <!-- [G1] Hoşgeldin + Mors alfabesiyle HOSGELDIN -->
+          <div class="hero-eyebrow">
+            <span class="morse-beacon" id="hero-morse-beacon" title="Mors sinyali: HOSGELDIN"></span>
+            <span class="eyebrow-word" id="hero-greeting">Hoşgeldin</span>
+            <span class="eyebrow-sep" aria-hidden="true">/</span>
+            <span class="mono-tag" title="Mors: H O S G E L D I N">···· &nbsp; −−− &nbsp; ··· &nbsp; −−· &nbsp; · &nbsp; ·−·· &nbsp; −·· &nbsp; ·· &nbsp; −·</span>
+          </div>
+
+          <!-- [G2] Empty & [G3] Mirror Title -->
+          <h1 class="hero-title">
+            <button type="button" class="mirror-title-btn" id="mirror-title-btn" aria-pressed="false" title="Tersten yazıyı aynada çevirmek için tıkla">
+              <span class="mirror-face mirror-front" id="mirror-display">retlaanesrun</span>
+              <span class="mirror-hint">
+                <span class="mirror-icon" aria-hidden="true">⇄</span>
+                <span id="mirror-hint-text">Aynaya tut</span>
+              </span>
+            </button>
+          </h1>
+
+          <!-- [G4] Nursena's Exact Intro -->
+          <p class="hero-lead">
+            Merhaba, ben Nursena. Hayatıma dönem dönem tekrar başlayan biriyim. Neden mi öyle yapıyorum?
+            Çünkü tek bir hayat bana göre değil; tek bir insan olarak görebileceklerimin çok sınırlı olduğunu düşünüyorum.
+            Bu yüzden zaman zaman bambaşka biri olarak gözlerimi açıyor, farklı hayatları tecrübe ediyorum ve her serüvenimde
+            heybemi bambaşka duygular, düşünceler ve insanlarla dolduruyorum. Hayır, hayır; yeni hayatımda her şeyi çöpe atmıyorum,
+            onları da eşlikçim olarak yanımda götürüyorum. Tıpkı tüm kitaplarını okula götüren çocuklar gibi... Biraz ağır oluyor ama
+            buna değiyor. Kendime bir sayfa oluşturdum çünkü biriktirdiğim her şeyi kaybolmadan saklamak ve edindiğim güzellikleri
+            sizlerle paylaşmak istiyorum. Çantanızdan her zaman bir tavşan çıkabileceğini bilmeniz dileğiyle, esen kalın.
+          </p>
+
+          <div class="hero-cta-row">
+            <a href="#bulmacalar" class="btn btn-primary">
+              <span>İlk Şifreyi Çöz</span>
+              <span aria-hidden="true">→</span>
+            </a>
+            <a href="#tetris" class="btn btn-ghost">
+              <span>Tetris Dünyası</span>
+            </a>
+            <a href="#sera" class="btn btn-subtle">
+              <span>Serayı Gez</span>
+            </a>
+          </div>
+
+          <!-- [G6] Expanded Color Prism (14 Colors, No Descriptions) -->
+          <div class="prism-bar" aria-label="İçimdeki renkler">
+            <span class="prism-label">İçimdeki renkler:</span>
+            <div class="prism-swatches" role="group" aria-label="Renk atmosferi seç">
+              <button type="button" class="swatch is-active" data-color="rosegold" style="--sw:#e3a89a" title="Roze Gold" aria-label="Roze Gold"></button>
+              <button type="button" class="swatch" data-color="dustypink" style="--sw:#dda8b5" title="Toz Pembe" aria-label="Toz Pembe"></button>
+              <button type="button" class="swatch" data-color="obsidian" style="--sw:#2a2430" title="Siyah" aria-label="Siyah"></button>
+              <button type="button" class="swatch" data-color="olive" style="--sw:#7d9155" title="Yağ Yeşili" aria-label="Yağ Yeşili"></button>
+              <button type="button" class="swatch" data-color="sungold" style="--sw:#ebb950" title="Sarı" aria-label="Sarı"></button>
+              <button type="button" class="swatch" data-color="seablue" style="--sw:#4e86b4" title="Mavi" aria-label="Mavi"></button>
+              <button type="button" class="swatch" data-color="crimson" style="--sw:#cf5161" title="Kırmızı" aria-label="Kırmızı"></button>
+              <button type="button" class="swatch" data-color="lavender" style="--sw:#b392d6" title="Lavanta" aria-label="Lavanta"></button>
+              <button type="button" class="swatch" data-color="turquoise" style="--sw:#2cb5ae" title="Turkuaz" aria-label="Turkuaz"></button>
+              <button type="button" class="swatch" data-color="coral" style="--sw:#eb8666" title="Mercan" aria-label="Mercan"></button>
+              <button type="button" class="swatch" data-color="emerald" style="--sw:#3e9e74" title="Zümrüt" aria-label="Zümrüt"></button>
+              <button type="button" class="swatch" data-color="midnight" style="--sw:#556cc4" title="Gece Laciverti" aria-label="Gece Laciverti"></button>
+              <button type="button" class="swatch" data-color="plum" style="--sw:#a85583" title="Mürdüm" aria-label="Mürdüm"></button>
+              <button type="button" class="swatch" data-color="pearl" style="--sw:#f2e8ec" title="İnci" aria-label="İnci"></button>
+            </div>
+          </div>
+        </div>
+
+        <!-- [G5] Celestial Observatory Emblem (Unchanged) -->
+        <div class="hero-visual">
+          <div class="observatory-emblem" id="observatory-emblem">
+            <div class="orbit orbit-outer">
+              <span class="orbit-node node-sun" title="Güneş">☀</span>
+              <span class="orbit-node node-moon" title="Ay">☾</span>
+            </div>
+            <div class="orbit orbit-mid">
+              <span class="orbit-node node-star" title="Yıldızlar">✦</span>
+              <span class="orbit-node node-flower" title="Çiçekler">✿</span>
+            </div>
+            <div class="orbit orbit-inner"></div>
+
+            <div class="emblem-core">
+              <div class="emblem-badge">GÖZLEMEVİ · 01</div>
+              <div class="emblem-quote-wrap">
+                <p class="emblem-quote" id="emblem-quote">
+                  “Bilgi aklı aydınlatır; erdem ise o ışığı başkalarının yoluna tutar.”
+                </p>
+                <span class="emblem-lang-tag" id="emblem-lang-tag">TR · Türkçe</span>
+              </div>
+              <button type="button" class="emblem-cycle-btn" id="cycle-emblem-lang" title="Dili değiştir (TR / EN / FR / RU)">
+                TR · EN · FR · RU ↻
+              </button>
+            </div>
+
+            <div class="float-chip chip-cipher">
+              <span class="mono-xs">01 · KRİPTO</span>
+              <strong>retla ↔ alter</strong>
+            </div>
+            <div class="float-chip chip-game">
+              <span class="mono-xs">02 · ZEKA</span>
+              <strong>♞ · ⊞ · ●○</strong>
+            </div>
+            <div class="float-chip chip-nature">
+              <span class="mono-xs">03 · DOĞA</span>
+              <strong>Sera &amp; Dalga</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Delicate Mountain & Sea Wave Horizon SVG -->
+      <div class="horizon-art" aria-hidden="true">
+        <svg viewBox="0 0 1440 160" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path class="horizon-mountain-back" d="M0 120 L140 62 L275 104 L430 40 L595 96 L760 52 L920 105 L1110 34 L1280 92 L1440 58 L1440 160 L0 160 Z" />
+          <path class="horizon-mountain-front" d="M0 132 L190 88 L350 118 L520 74 L700 122 L880 78 L1060 118 L1240 82 L1440 114 L1440 160 L0 160 Z" />
+          <path class="horizon-wave" d="M0 136 Q180 112 360 136 T720 136 T1080 136 T1440 136" />
+          <path class="horizon-wave horizon-wave-2" d="M0 148 Q180 128 360 148 T720 148 T1080 148 T1440 148" />
+        </svg>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 1: anesruN sunar (PORTRAITS + FULL LITERARY ESSAY)
+    ========================================================== -->
+    <section class="section" id="hakkimda">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">anesruN sunar</span>
+          <h2 class="section-title">Nur, Sena, Nursena, Heaven, anesruN ve niceleri...</h2>
+          <p class="section-subtitle">
+            Gülümsemeyi, çiçekleri, böcekleri, ağaçları, dalgaları, satrancı, Buckethead'i, müzikleri, filmleri, kitapları,
+            konuşmayı, dinlemeyi ve sayamadığı nice şey ile beraber en çok da insanları; içerisinde sevgi ve merhamet barındıran
+            her duygu, düşünce ve ruhu seven biri.
+          </p>
+        </div>
+
+        <!-- Nursena's 4 Artistic Portraits -->
+        <div class="portrait-gallery" id="portrait-gallery" aria-label="Nursena Alter fotoğraf galerisi">
+          <!-- Populated from js/data.js -->
+        </div>
+
+        <!-- [H5] Collapsible "Ben Kimim?" Essay -->
+        <article class="manifesto-card manifesto-essay glass-card">
+          <h3 class="essay-heading">Ben Kimim?</h3>
+          <div class="essay-collapsible is-collapsed" id="essay-body">
+            <p>
+              Bir süredir hayatını anlamlandırmayı kendine görev edinmiş biriyim. Bazen bu durumdan o kadar muzdarip oluyorum ki
+              anlamlar arasında gezerken anı kaybediyorum. Tek bir şeyin anlamı da değil, her şeyin... Her şeyin sorusunu ve cevabını
+              çok merak ediyorum. Boşuna dememişler işte, “Çok merak adamı mezara sokar.” diye. Bu sebepten çok mezar gezdim, çok şey
+              öğrendim ve öğreneceğim çok şey var, bunun farkındayım. Belki koca çınardan daha gencim ama bir zambaktan da daha yaşlıyım.
+            </p>
+            <p>
+              Bu yaş bana şunu öğretti: Yaşamandaki tek sebep insan olman, dünyada olmandaki tek sebep insanca yaşaman. Nasıl yani,
+              neydi ki bu? Hepimiz insanca yaşamıyor muyduk? Hayır, ne yazık ki yaşamıyormuşuz. Biz insan gibi değil; kimin tarafından
+              oluşturulduğu belirsiz bir sistemde bu sisteme ayak uydurmaya çalışan, kendisine biçilen rollere girmeyi kabul eden,
+              bu rollere girmediğimiz takdirde dışlanan, birer ucubeye benzetilen, normalinden şaşıp birbirinin aynısı olan ne olduğu
+              belirsiz kişilere dönmüşüz.
+            </p>
+            <p>
+              Biz uzun bir süredir insan olmayı unutmuşuz. Gülümsemeyi, sevmeyi unutmuşuz. Yolda yürürken bir çiçeğin güzelliğini fark
+              etmeyi unutmuşuz. Nefes almanın kıymetini, suyun ferahlığını unutmuşuz. Hayattan lezzet almayı unutmuşuz. Kendimizi öyle
+              bir koşullandırmışız ki yeni bir şeyler almadan mutlu olabileceğimizi unutmuşuz. Düşüncelerimizin farklılığını unutmuşuz;
+              konuşmayı, dinlemeyi unutmuşuz. Kendimiz olmaktan o kadar korkar olmuşuz ki kendimiz olursak yargılanacağımızdan emin bir
+              şekilde her gün o maskeyi takmaya yemin etmişiz. Hatta durum öyle bir hâl almış ki yüzümüzde maske olduğunu bile unutmuşuz.
+            </p>
+            <p>
+              Sevmekten korkar olmuşuz; karşımıza iyi bir şeyler çıkabileceğinden korkar olmuşuz. Her güzel sözde art niyet, her iyilikte
+              çıkar aramışız. İyinin varlığını unutmuş, ondan korkar olmuşuz. Hayal kurmayı bırakmışız; hayalleri Bağdat'a taşımış,
+              ulaşılmaz kılmışız. Yaşadığımız her aksiliği, olumsuzluğu kötü bilmiş; Yaradan'ın planını anlamamışız. Bırakın büyük resmi
+              görmeyi, küçük resimlere dahi kör olmuşuz. Geldiğimiz yeri unutmuşuz; topraktan uzaklaşmışız, sonra da nefes alamamaktan
+              şikâyet etmişiz. İsteği kader bilmiş, ulaşamayınca da onu suçlamışız. Şükrü isyanla karıştırmış, sonra da mutlu olmayı beklemişiz.
+            </p>
+            <p>
+              Biz en çok da kendimizi unutmuşuz; insan olmayı unutmuşuz. “İnsan” ne büyük bir kelime! Evrenin en karmaşık, en mucizevi
+              bulmacası... Bunu nasıl bu kadar sığ gördüğümüzün, ondan uzak kaldığımızın farkında mıyız? Aslolanın erdem olduğunu nasıl
+              unutabilmişiz? Her şey elimizin altındayken, her şey bu kadar kolayken neden zorlaştırmak için bu kadar çaba sarf eder olmuşuz?
+              İnançtan, umuttan bu kadar uzak nasıl hayatta kalabilmişiz? Ruhumuzu bu kadar aç ve bitkin bırakmayı, onu günbegün öldürdüğümüzü
+              nasıl anlamamışız?
+            </p>
+            <p>
+              “Ama Nursena, sisteme ayak uydurmazsak eleniriz.” der gibisiniz. Evet, ne yazık ki haklısınız; ama bu sistemin bir parçası
+              olmaktansa bırakın elenenlerden olalım. Biz erdeme ulaşmak için elimizden geleni yapalım. Bencilliği bırakıp toplumsal fayda
+              sağlamayı amaç bilelim. Kendimiz için yaşamayalım; yaptığımız her şeyi herkesin iyiliğini gözeterek yapalım. Bu bilinçle
+              meslekleri düşünelim; her birinin işini ne kadar iyi yaptığını göreceksiniz. Bırakın sistemden kovulmayı, sistemi nasıl yavaş
+              yavaş değiştirdiğine bizzat tanık olacaksınız.
+            </p>
+            <p class="essay-closing">
+              Ben artık hayatımı bir insan gibi yaşamak istiyorum; sizleri de gittiğiniz yolu tekrar gözden geçirmeye davet ediyorum.
+              Bana “hayalperest” ya da “Polyanna” diyen çok oluyor. Desinler; eğer herkes hayalperest ya da Polyanna olsaydı dünya çok da
+              kötü bir yer olmazdı. Ve şunu da biliyorum: Ben varsam, benim gibi birileri de muhakkak vardır.<br />
+              <em>Sevmekten korkmamanız dileğiyle, esen kalınız.</em>
+            </p>
+          </div>
+
+          <div class="essay-toggle-wrap">
+            <button type="button" class="btn btn-ghost btn-sm essay-toggle-btn" id="essay-toggle-btn" aria-expanded="false">
+              Devamını Oku ↓
+            </button>
+          </div>
+
+          <!-- [H6] Secret Reversed Easter Egg -->
+          <div class="mirror-whisper" id="mirror-whisper">
+            <div class="mirror-whisper-top">
+              <span class="mono-xs">GİZLİ TERSTEN NOT</span>
+              <button type="button" class="mini-pill-btn" id="whisper-flip-btn">Aynada Çevir ⇄</button>
+            </div>
+            <p class="whisper-text" id="whisper-text"></p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Morse Decorative Divider -->
+    <div class="morse-divider" aria-hidden="true" title="Mors: KENDINI TANI">
+      <span></span>
+      <code>−·− &nbsp; · &nbsp; −· &nbsp; −·· &nbsp; ·· &nbsp; −· &nbsp; ·· &nbsp; / &nbsp; − &nbsp; ·− &nbsp; −· &nbsp; ··</code>
+      <span></span>
+    </div>
+
+    <!-- =========================================================
+         SECTION 2: ZİHİN ATÖLYESİ — TASAVVUF × BDT ÖZ-KEŞİF BULMACALARI
+    ========================================================== -->
+    <section class="section" id="bulmacalar">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">02 · ZİHİN ATÖLYESİ</span>
+          <h2 class="section-title">Şifreleri çöz, kendine bir ayna tut</h2>
+        </div>
+
+        <div class="puzzle-tabs" role="tablist" aria-label="Bulmaca seçimi">
+          <button type="button" class="puzzle-tab is-active" role="tab" aria-selected="true" data-puzzle="mirror">
+            <span class="tab-num">01</span>
+            <span class="tab-name">Ayna Yazısı</span>
+            <span class="tab-status" data-status="mirror">Kilidi Aç</span>
+          </button>
+          <button type="button" class="puzzle-tab" role="tab" aria-selected="false" data-puzzle="morse">
+            <span class="tab-num">02</span>
+            <span class="tab-name">Mors Yıldızları</span>
+            <span class="tab-status" data-status="morse">Kilidi Aç</span>
+          </button>
+          <button type="button" class="puzzle-tab" role="tab" aria-selected="false" data-puzzle="caesar">
+            <span class="tab-num">03</span>
+            <span class="tab-name">Sezar Çarkı</span>
+            <span class="tab-status" data-status="caesar">Kilidi Aç</span>
+          </button>
+          <button type="button" class="puzzle-tab" role="tab" aria-selected="false" data-puzzle="sudoku">
+            <span class="tab-num">04</span>
+            <span class="tab-name">Element Sudokusu</span>
+            <span class="tab-status" data-status="sudoku">Kilidi Aç</span>
+          </button>
+        </div>
+
+        <div class="puzzle-stage glass-card">
+          <!-- PUZZLE 1: MIRROR CIPHER -->
+          <div class="puzzle-panel is-active" id="panel-mirror" role="tabpanel">
+            <div class="puzzle-header">
+              <div>
+                <span class="puzzle-badge" style="--badge: var(--dustypink)">TERSTEN YAZI BULMACASI</span>
+                <h3>Aynadaki Bilmece</h3>
+              </div>
+              <span class="mono-xs">Zorluk: ★☆☆ · Kripto: Tersine Çevirme</span>
+            </div>
+
+            <p class="puzzle-desc">
+              Domain adım <code>retlaanesrun</code> gibi bu cümle de tersten yazıldı.
+              Tersten okuyup sorunun işaret ettiği tek kelimeyi yaz.
+            </p>
+
+            <div class="cipher-box">
+              <div class="cipher-text" id="mirror-puzzle-text"></div>
+              <div class="cipher-tools">
+                <button type="button" class="btn btn-subtle btn-sm" id="mirror-peek-btn">
+                  Ayna İpucunu Aç (Kısa Süreliğine Çevir)
+                </button>
+              </div>
+            </div>
+
+            <form class="puzzle-form" id="form-mirror" autocomplete="off">
+              <label for="input-mirror" class="sr-only">Cevabın</label>
+              <input type="text" id="input-mirror" placeholder="Tek kelime: örn. insan, kendim..." />
+              <button type="submit" class="btn btn-primary">Kilidi Aç</button>
+            </form>
+            <div class="puzzle-feedback" id="feedback-mirror" aria-live="polite"></div>
+            <div class="virtue-reveal" id="reveal-mirror" hidden></div>
+          </div>
+
+          <!-- PUZZLE 2: MORSE STARS -->
+          <div class="puzzle-panel" id="panel-morse" role="tabpanel" hidden>
+            <div class="puzzle-header">
+              <div>
+                <span class="puzzle-badge" style="--badge: var(--sungold)">MORS ALFABESİ BULMACASI</span>
+                <h3>Gökyüzünden Gelen Sinyal</h3>
+              </div>
+              <span class="mono-xs">Zorluk: ★★☆ · Kripto: Uluslararası Mors</span>
+            </div>
+
+            <p class="puzzle-desc">
+              Gece gökyüzündeki bu yıldız, beş harfli bir kelimeyi Mors alfabesiyle fısıldıyor.
+              Sinyali izleyerek, dinleyerek ya da tablodan çözerek kendine ait iki keşif sorusunu aç.
+            </p>
+
+            <div class="morse-stage">
+              <div class="morse-star-wrap">
+                <div class="morse-star" id="morse-star" aria-hidden="true">✦</div>
+                <span class="mono-xs" id="morse-live-label">Hazır · Sinyali başlat</span>
+              </div>
+              <div class="morse-code-display">
+                <code>... &nbsp;/&nbsp; .- &nbsp;/&nbsp; -... &nbsp;/&nbsp; .. &nbsp;/&nbsp; .-.</code>
+                <div class="morse-controls">
+                  <button type="button" class="btn btn-primary btn-sm" id="morse-play-btn">▶ Sinyali Oynat</button>
+                  <label class="sound-toggle">
+                    <input type="checkbox" id="morse-sound-check" checked />
+                    <span>Yumuşak Ses</span>
+                  </label>
+                  <button type="button" class="btn btn-subtle btn-sm" id="morse-chart-toggle">Mors Tablosu</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="morse-reference" id="morse-reference" hidden>
+              <span><strong>A</strong> .-</span>
+              <span><strong>B</strong> -...</span>
+              <span><strong>D</strong> -..</span>
+              <span><strong>E</strong> .</span>
+              <span><strong>I</strong> ..</span>
+              <span><strong>M</strong> --</span>
+              <span><strong>R</strong> .-.</span>
+              <span><strong>S</strong> ...</span>
+              <span><strong>T</strong> -</span>
+              <span><strong>U</strong> ..-</span>
+            </div>
+
+            <form class="puzzle-form" id="form-morse" autocomplete="off">
+              <label for="input-morse" class="sr-only">Mors cevabı</label>
+              <input type="text" id="input-morse" placeholder="5 harfli kelimeyi yaz..." />
+              <button type="submit" class="btn btn-primary">Sinyali Çöz</button>
+            </form>
+            <div class="puzzle-feedback" id="feedback-morse" aria-live="polite"></div>
+            <div class="virtue-reveal" id="reveal-morse" hidden></div>
+          </div>
+
+          <!-- PUZZLE 3: CAESAR CIPHER -->
+          <div class="puzzle-panel" id="panel-caesar" role="tabpanel" hidden>
+            <div class="puzzle-header">
+              <div>
+                <span class="puzzle-badge" style="--badge: var(--rosegold)">KRİPTOGRAFİ · ZİHİN ÇERÇEVESİ</span>
+                <h3>Sezar’ın Şifreli Bahçesi</h3>
+              </div>
+              <span class="mono-xs">Zorluk: ★★☆ · Kripto: Sezar Kaydırma</span>
+            </div>
+
+            <p class="puzzle-desc">
+              Aşağıdaki Türkçe cümle alfabede kaydırılarak şifrelendi.
+              Kaydırma çubuğuyla bakış açısını değiştirip cümleyi görünür kıl, ardından ilk kelimeyi kutuya yaz!
+            </p>
+
+            <div class="cipher-box caesar-box">
+              <div class="caesar-row">
+                <span class="mono-xs">ŞİFRELİ METİN:</span>
+                <code class="cipher-text-sm" id="caesar-encoded"></code>
+              </div>
+              <div class="caesar-row caesar-preview-row">
+                <span class="mono-xs">ÇÖZÜM ÖNİZLEME (Kaydırma: <strong id="caesar-shift-val">0</strong>):</span>
+                <code class="cipher-preview" id="caesar-preview"></code>
+              </div>
+              <div class="caesar-slider-wrap">
+                <span>0</span>
+                <input type="range" id="caesar-slider" min="0" max="28" value="0" aria-label="Sezar kaydırma miktarı" />
+                <span>28</span>
+              </div>
+            </div>
+
+            <form class="puzzle-form" id="form-caesar" autocomplete="off">
+              <label for="input-caesar" class="sr-only">Çözülen ilk kelime</label>
+              <input type="text" id="input-caesar" placeholder="Çözülen cümledeki ilk kelimeyi yaz..." />
+              <button type="submit" class="btn btn-primary">Doğrula</button>
+            </form>
+            <div class="puzzle-feedback" id="feedback-caesar" aria-live="polite"></div>
+            <div class="virtue-reveal" id="reveal-caesar" hidden></div>
+          </div>
+
+          <!-- PUZZLE 4: 4x4 ELEMENTAL SUDOKU -->
+          <div class="puzzle-panel" id="panel-sudoku" role="tabpanel" hidden>
+            <div class="puzzle-header">
+              <div>
+                <span class="puzzle-badge" style="--badge: var(--seablue)">ZEKA OYUNU · SUDOKU</span>
+                <h3>Dört Element Sudokusu</h3>
+              </div>
+              <span class="mono-xs">Zorluk: ★★☆ · Güneş · Ay · Çiçek · Dalga</span>
+            </div>
+
+            <p class="puzzle-desc">
+              Her satırda, her sütunda ve her 2×2 blokta <strong>Güneş (☀)</strong>, <strong>Ay (☾)</strong>,
+              <strong>Çiçek (✿)</strong> ve <strong>Dalga (≈)</strong> sembolleri tam birer kez yer almalı.
+              Boş karelere tıklayarak dengeyi kur!
+            </p>
+
+            <div class="sudoku-wrap">
+              <div class="sudoku-grid" id="sudoku-grid" role="grid" aria-label="4x4 Element Sudokusu"></div>
+              <div class="sudoku-side">
+                <div class="sudoku-legend">
+                  <div><span class="sym-sun">☀</span> Güneş</div>
+                  <div><span class="sym-moon">☾</span> Ay</div>
+                  <div><span class="sym-flower">✿</span> Çiçek</div>
+                  <div><span class="sym-wave">≈</span> Dalga</div>
+                </div>
+                <div class="sudoku-actions">
+                  <button type="button" class="btn btn-primary btn-sm" id="sudoku-check-btn">Dengeyi Kontrol Et</button>
+                  <button type="button" class="btn btn-subtle btn-sm" id="sudoku-reset-btn">Sıfırla</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="puzzle-feedback" id="feedback-sudoku" aria-live="polite"></div>
+            <div class="virtue-reveal" id="reveal-sudoku" hidden></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 3: İKİ MODLU TETRİS ALANI (KLASİK + 8×15 YAPBOZ)
+    ========================================================== -->
+    <section class="section tetris-section" id="tetris">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">03 · BENDEN ÖZEL BİR KÖŞE</span>
+          <h2 class="section-title">Tetris Dünyası: Klasik &amp; Yapboz</h2>
+          <p class="section-subtitle">
+            İlk sekmede <strong>C tuşuyla yedek parça</strong> kullanabileceğin klasik Tetris,
+            ikinci sekmede ise <strong>30 bloğu</strong> döndürerek yerleştirebileceğin
+            fiziksel tarzda Tetris Yapbozu var!
+          </p>
+        </div>
+
+        <div class="tetris-mode-tabs" role="tablist" aria-label="Tetris modu seç">
+          <button type="button" class="tmode-tab is-active" role="tab" aria-selected="true" data-tmode="classic">
+            <span class="tab-num">MOD 01</span>
+            <span class="tab-name">Klasik Tetris</span>
+          </button>
+          <button type="button" class="tmode-tab" role="tab" aria-selected="false" data-tmode="puzzle">
+            <span class="tab-num">MOD 02</span>
+            <span class="tab-name">Tetris Yapbozu</span>
+          </button>
+        </div>
+
+        <!-- MODE 1: CLASSIC TETRIS WITH HOLD (C) -->
+        <div class="tetris-mode-panel is-active" id="tmode-classic" role="tabpanel">
+          <div class="tetris-arena glass-card">
+            <div class="tetris-board-col">
+              <div class="tetris-frame">
+                <canvas id="tetris-canvas" width="300" height="540" aria-label="Klasik Tetris Tahtası"></canvas>
+                <div class="tetris-overlay" id="tetris-overlay">
+                  <div class="tetris-overlay-box">
+                    <span class="mono-xs">MOD 01 · KLASİK TETRİS</span>
+                    <h3 id="tetris-overlay-title">Renkli Bloklar, İçsel Keşif</h3>
+                    <p id="tetris-overlay-desc">
+                      5 satır temizle; gizli 5 harfli kelime aydınlansın ve kendine ait iki keşif sorusu açılsın. C tuşuyla elindeki parçayı yedeğe alabilirsin!
+                    </p>
+                    <button type="button" class="btn btn-primary" id="tetris-start-btn">Oyunu Başlat</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="tetris-touch-controls" aria-label="Tetris kontrolleri">
+                <button type="button" class="t-btn" data-tact="left" aria-label="Sola">◀</button>
+                <button type="button" class="t-btn" data-tact="rotate" aria-label="Döndür">↻</button>
+                <button type="button" class="t-btn" data-tact="down" aria-label="Aşağı">▼</button>
+                <button type="button" class="t-btn" data-tact="right" aria-label="Sağa">▶</button>
+                <button type="button" class="t-btn t-btn-half" data-tact="hold" aria-label="Yedek parça">Yedek (C)</button>
+                <button type="button" class="t-btn t-btn-half" data-tact="drop" aria-label="Hızlı Bırak">Bırak ⤓</button>
+              </div>
+            </div>
+
+            <div class="tetris-hud-col">
+              <div class="tetris-word-box">
+                <span class="mono-xs">AÇILAN GİZLİ KELİME (5 SATIR)</span>
+                <div class="tetris-letters" id="tetris-letters" aria-live="polite">
+                  <span class="t-letter">?</span>
+                  <span class="t-letter">?</span>
+                  <span class="t-letter">?</span>
+                  <span class="t-letter">?</span>
+                  <span class="t-letter">?</span>
+                </div>
+              </div>
+
+              <div class="tetris-stats-grid">
+                <div class="stat-tile">
+                  <span class="mono-xs">SATIR</span>
+                  <strong id="tetris-lines">0 / 5</strong>
+                </div>
+                <div class="stat-tile">
+                  <span class="mono-xs">PUAN</span>
+                  <strong id="tetris-score">0</strong>
+                </div>
+              </div>
+
+              <div class="tetris-preview-pair">
+                <div class="tetris-next-box tetris-hold-box" id="tetris-hold-box">
+                  <div>
+                    <span class="mono-xs">YEDEK PARÇA (C)</span>
+                    <span class="hold-sub">Değiştirmek için C</span>
+                  </div>
+                  <canvas id="tetris-hold-canvas" width="104" height="76" aria-label="Yedek parça"></canvas>
+                </div>
+
+                <div class="tetris-next-box">
+                  <div>
+                    <span class="mono-xs">SIRADAKİ</span>
+                    <span class="hold-sub">Gelecek parça</span>
+                  </div>
+                  <canvas id="tetris-next-canvas" width="104" height="76" aria-label="Sıradaki parça"></canvas>
+                </div>
+              </div>
+
+              <div class="tetris-controls-card">
+                <span class="mono-xs">KLAVYE KONTROLLERİ</span>
+                <ul>
+                  <li><kbd>←</kbd> <kbd>→</kbd> Yatay hareket</li>
+                  <li><kbd>↑</kbd> Parçayı döndür</li>
+                  <li><kbd>↓</kbd> Yumuşak indir</li>
+                  <li><kbd>Space</kbd> Anında yerleştir</li>
+                  <li><kbd>C</kbd> Yedeğe al / değiştir</li>
+                  <li><kbd>P</kbd> Duraklat / Devam</li>
+                </ul>
+                <div class="tetris-btn-row">
+                  <button type="button" class="btn btn-subtle btn-sm" id="tetris-pause-btn">Duraklat</button>
+                  <button type="button" class="btn btn-subtle btn-sm" id="tetris-restart-btn">Yeniden</button>
+                </div>
+              </div>
+
+              <div class="virtue-reveal" id="reveal-tetris" hidden></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- MODE 2: TETRIS PACKING PUZZLE -->
+        <div class="tetris-mode-panel" id="tmode-puzzle" role="tabpanel" hidden>
+          <div class="tp-arena glass-card">
+            <div class="tp-board-col">
+              <div class="tp-frame">
+                <div class="tp-frame-top">TETRİS YAPBOZU</div>
+                <canvas id="tp-canvas" width="272" height="510" aria-label="Tetris Yapboz Tahtası"></canvas>
+                <div class="tp-frame-bottom">TETRİS</div>
+              </div>
+
+              <div class="tp-board-actions">
+                <button type="button" class="btn btn-subtle btn-sm" id="tp-undo-btn">↩ Geri Al</button>
+                <button type="button" class="btn btn-subtle btn-sm" id="tp-clear-btn">Tahtayı Temizle</button>
+              </div>
+            </div>
+
+            <div class="tp-panel-col">
+              <div class="tp-explore-note">
+                <span class="tp-note-star" aria-hidden="true">✦</span>
+                <p>Bu yapboz birden farklı şekilde tamamlanabilir; yapbozu bozup yeni yollar keşfetmekten korkmayın.</p>
+              </div>
+
+              <div class="tp-stats-bar">
+                <div class="stat-tile">
+                  <span class="mono-xs">YERLEŞTİRİLEN BLOK</span>
+                  <strong id="tp-placed-count">0 / 30</strong>
+                </div>
+                <div class="stat-tile">
+                  <span class="mono-xs">TAMAMLANMA</span>
+                  <strong id="tp-squares-count">0%</strong>
+                </div>
+              </div>
+
+              <div class="tp-active-box">
+                <div class="tp-active-left">
+                  <canvas id="tp-active-canvas" width="90" height="64" aria-label="Seçili blok"></canvas>
+                  <div>
+                    <span class="mono-xs">ELİNDEKİ PARÇA</span>
+                    <strong id="tp-active-name">Parça seçilmedi</strong>
+                  </div>
+                </div>
+                <div class="tp-rotate-btns">
+                  <button type="button" class="btn btn-primary btn-sm" id="tp-rotate-cw" title="Saat yönünde döndür (R / Sağ Tık)">↻ Döndür (R)</button>
+                  <button type="button" class="btn btn-subtle btn-sm" id="tp-rotate-ccw" title="Ters yönde döndür (Q)">↺ (Q)</button>
+                  <button type="button" class="btn btn-subtle btn-sm" id="tp-cancel-btn" title="Seçimi bırak (Esc)">Bırak</button>
+                </div>
+              </div>
+
+              <p class="tp-status-msg" id="tp-status-msg" aria-live="polite">
+                Aşağıdan bir blok seç veya sürükle; taşırken <strong>R</strong>, <strong>Boşluk</strong> ya da <strong>Sağ Tık</strong> ile yönünü çevirebilirsin. Tahtadaki parçaya tıklayıp geri alabilirsin.
+              </p>
+
+              <div class="tp-win-banner" id="tp-win-banner" hidden>
+                ✦ Mükemmel! 30 bloğun tamamını eksiksiz yerleştirdin!
+              </div>
+
+              <div class="tp-tray-head">
+                <span class="mono-xs">TETRİS BLOKLARI</span>
+              </div>
+              <div class="tp-tray" id="tp-tray"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 4: SERA — NURSENA'NIN ÇEKİMİ 65 EŞSİZ ÇİÇEK (KARE)
+    ========================================================== -->
+    <section class="section sera-section" id="sera">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">Serama Hoşgeldiniz</h2>
+        </div>
+
+        <div class="sera-square-grid" id="sera-grid"></div>
+
+        <div class="sera-expand-wrap">
+          <button type="button" class="btn btn-ghost" id="sera-toggle-btn">
+            Tüm Serayı Göster (65 Çiçek)
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 5: DİLLER & MERAK DEFTERİ (TR · EN · FR · RU)
+    ========================================================== -->
+    <section class="section" id="diller">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">05 · DÖRT DİLDE KELİMELER</span>
+        </div>
+
+        <div class="polyglot-grid" id="polyglot-grid"></div>
+
+        <div class="polyglot-quiz glass-card" id="polyglot-quiz">
+          <div class="pq-head">
+            <span class="mono-xs">MİNİ DİL OYUNU</span>
+            <button type="button" class="mini-pill-btn" id="pq-next-btn">Yeni Kelime ↻</button>
+          </div>
+          <p class="pq-question" id="pq-question"></p>
+          <div class="pq-options" id="pq-options"></div>
+          <p class="pq-feedback" id="pq-feedback" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 6: ETİMOLOJİ KÖŞESİ
+    ========================================================== -->
+    <section class="section etymology-section" id="etimoloji">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">06 · KELİMELERİN İZİNDE</span>
+          <h2 class="section-title">Etimoloji Köşesi</h2>
+          <p class="section-subtitle">
+            Her kelimenin ardında yüzyıllar süren bir yolculuk saklı. Her tıklayışında
+            sana rastgele bir kelime, anlamını ve köken hikayesini getiriyorum.
+          </p>
+        </div>
+
+        <div class="ety-filters" role="group" aria-label="Köken filtresi">
+          <button type="button" class="ety-filter-btn is-active" data-ety-filter="all">Tümü (30)</button>
+          <button type="button" class="ety-filter-btn" data-ety-filter="turkce">Eski Türkçe</button>
+          <button type="button" class="ety-filter-btn" data-ety-filter="arapca">Arapça</button>
+          <button type="button" class="ety-filter-btn" data-ety-filter="farsca">Farsça</button>
+          <button type="button" class="ety-filter-btn" data-ety-filter="yunanca">Yunanca &amp; Latince</button>
+          <button type="button" class="ety-filter-btn" data-ety-filter="avrupa">Fransızca &amp; İtalyanca</button>
+        </div>
+
+        <article class="etymology-card glass-card" id="etymology-card" aria-live="polite">
+          <div class="ety-top-row">
+            <span class="ety-origin-badge" id="ety-origin">Eski Türkçe</span>
+            <span class="mono-xs" id="ety-counter">Keşfedilen: 1 / 30</span>
+          </div>
+
+          <h3 class="ety-word" id="ety-word">Erdem</h3>
+
+          <div class="ety-root-box">
+            <span class="mono-xs">KÖKEN &amp; TÜREYİŞ</span>
+            <p id="ety-root"></p>
+          </div>
+
+          <div class="ety-body-grid">
+            <div class="ety-block">
+              <span class="mono-xs">ANLAMI</span>
+              <p class="ety-meaning" id="ety-meaning"></p>
+            </div>
+            <div class="ety-block">
+              <span class="mono-xs">KÖKEN HİKAYESİ</span>
+              <p class="ety-story" id="ety-story"></p>
+            </div>
+          </div>
+
+          <div class="ety-actions">
+            <button type="button" class="btn btn-primary" id="ety-random-btn">
+              <span>Rastgele Yeni Kelime</span>
+              <span aria-hidden="true">✦</span>
+            </button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 7: MEKTUP & POSTA KUTUSU (+ ŞİFRE ATÖLYESİ)
+    ========================================================== -->
+    <section class="section contact-section" id="mektup">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">07 · MEKTUP</span>
+          <h2 class="section-title">Bir mektup bırak, posta kutusunu aç</h2>
+          <p class="section-subtitle">
+            İçinden geçenleri bir mektup gibi yazıp zarfa mühürleyebilir, hemen altındaki
+            <strong>Posta Kutusu</strong>’nu açarak buraya bırakılmış diğer mektupları okuyabilirsin.
+          </p>
+        </div>
+
+        <div class="sohbet-grid">
+          <!-- Write & Seal a Letter -->
+          <div class="glass-card letter-desk">
+            <div class="studio-head">
+              <span class="mono-xs">MEKTUP MASASI</span>
+              <h3>Mektup Yaz &amp; Gönder</h3>
+            </div>
+            <form id="letter-form" class="letter-form">
+              <div class="letter-row-2">
+                <input type="text" id="letter-author" placeholder="Adın veya mahlasın" maxlength="40" required />
+                <input type="text" id="letter-subject" placeholder="Mektubun başlığı" maxlength="60" required />
+              </div>
+              <textarea id="letter-body" rows="5" placeholder="Sevgili okur / Sevgili Nursena..." maxlength="900" required></textarea>
+              <div class="letter-submit-row">
+                <button type="submit" class="btn btn-primary btn-sm">Zarfı Mühürle &amp; Postaya Ver ✉</button>
+                <span class="letter-sent-msg" id="letter-sent-msg" aria-live="polite"></span>
+              </div>
+            </form>
+          </div>
+
+          <!-- Interactive Personal Cipher Studio -->
+          <div class="glass-card cipher-studio">
+            <div class="studio-head">
+              <span class="mono-xs">ETKİLEŞİMLİ ATÖLYE</span>
+              <h3>Mesajını Şifrele</h3>
+            </div>
+            <label for="encoder-input" class="field-label">Bir cümle ya da güzel bir dilek yaz:</label>
+            <textarea id="encoder-input" rows="3" placeholder="Örn: Sevmekten korkma..."></textarea>
+
+            <div class="encoder-outputs">
+              <div class="enc-box">
+                <div class="enc-top">
+                  <span class="mono-xs">AYNA (TERSTEN) YAZI</span>
+                  <button type="button" class="copy-btn" data-copy="enc-reverse">Kopyala</button>
+                </div>
+                <p id="enc-reverse" class="enc-result"></p>
+              </div>
+              <div class="enc-box">
+                <div class="enc-top">
+                  <span class="mono-xs">MORS ALFABESİ</span>
+                  <button type="button" class="copy-btn" data-copy="enc-morse">Kopyala</button>
+                </div>
+                <p id="enc-morse" class="enc-result mono-result"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Posta Kutusu (Mailbox) Right Below -->
+        <div class="mailbox-shell glass-card" id="mailbox-shell">
+          <div class="mailbox-header">
+            <div class="mailbox-icon-wrap">
+              <span class="mailbox-icon" aria-hidden="true">📮</span>
+              <div>
+                <span class="mono-xs">POSTA KUTUSU</span>
+                <h3>Gelen Mektuplar (<span id="mailbox-count">0</span>)</h3>
+              </div>
+            </div>
+            <button type="button" class="btn btn-ghost btn-sm" id="mailbox-toggle-btn" aria-expanded="true">
+              Posta Kutusunu Kapat
+            </button>
+          </div>
+
+          <div class="mailbox-envelopes" id="mailbox-envelopes" aria-live="polite">
+            <!-- Clickable sealed envelopes rendered by js/app.js -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 8: KÜÇÜK PRENS — "LÜTFEN, BANA BİR KOYUN ÇİZ!"
+    ========================================================== -->
+    <section class="section sheep-section" id="koyun">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">08 · KÜÇÜK PRENS’E SELAM</span>
+          <h2 class="section-title">“Lütfen… bana bir koyun çiz!”</h2>
+          <p class="section-subtitle">
+            Aynı kelimeden bambaşka dünyalar doğar. Aşağıya kendi koyununu çizip sürüye bırak —
+            kimsenin koyununun bir diğerine benzemediğini, her insanın kendi bakışıyla eşsiz olduğunu birlikte görelim.
+          </p>
+        </div>
+
+        <div class="sheep-studio glass-card">
+          <div class="sheep-pad-col">
+            <div class="sheep-toolbar">
+              <div class="sheep-colors" role="group" aria-label="Çizim rengi">
+                <button type="button" class="sheep-color is-active" data-scolor="#f6eef0" style="--sc:#f6eef0" title="İnci Beyazı" aria-label="Beyaz"></button>
+                <button type="button" class="sheep-color" data-scolor="#e3a89a" style="--sc:#e3a89a" title="Roze Gold" aria-label="Roze Gold"></button>
+                <button type="button" class="sheep-color" data-scolor="#dda8b5" style="--sc:#dda8b5" title="Toz Pembe" aria-label="Toz Pembe"></button>
+                <button type="button" class="sheep-color" data-scolor="#ebb950" style="--sc:#ebb950" title="Sarı" aria-label="Sarı"></button>
+                <button type="button" class="sheep-color" data-scolor="#7d9155" style="--sc:#7d9155" title="Yağ Yeşili" aria-label="Yağ Yeşili"></button>
+                <button type="button" class="sheep-color" data-scolor="#4e86b4" style="--sc:#4e86b4" title="Mavi" aria-label="Mavi"></button>
+                <button type="button" class="sheep-color" data-scolor="#cf5161" style="--sc:#cf5161" title="Kırmızı" aria-label="Kırmızı"></button>
+                <button type="button" class="sheep-color" data-scolor="#b392d6" style="--sc:#b392d6" title="Lavanta" aria-label="Lavanta"></button>
+              </div>
+
+              <div class="sheep-tools-right">
+                <label class="sheep-size-wrap" title="Kalem kalınlığı">
+                  <span class="mono-xs">Kalınlık</span>
+                  <input type="range" id="sheep-size" min="2" max="14" value="4" />
+                </label>
+                <button type="button" class="mini-pill-btn" id="sheep-eraser">Silgi</button>
+                <button type="button" class="mini-pill-btn" id="sheep-undo">↩ Geri Al</button>
+                <button type="button" class="mini-pill-btn" id="sheep-clear">Temizle</button>
+              </div>
+            </div>
+
+            <div class="sheep-canvas-frame">
+              <canvas id="sheep-canvas" width="560" height="320" aria-label="Koyun çizim alanı"></canvas>
+            </div>
+
+            <form id="sheep-form" class="sheep-form">
+              <input type="text" id="sheep-author" placeholder="Adın veya mahlasın" maxlength="30" />
+              <input type="text" id="sheep-note" placeholder="Koyununa kısa bir isim veya not..." maxlength="65" />
+              <button type="submit" class="btn btn-primary btn-sm">Koyunumu Sürüye Ekle 🐑</button>
+            </form>
+          </div>
+        </div>
+
+        <div class="sheep-flock-head">
+          <span class="mono-xs">KOYUN SÜRÜSÜ (<span id="sheep-count">0</span> EŞSİZ ÇİZİM)</span>
+          <p>Her biri aynı istekten doğdu ama hiçbiri diğerinin aynısı değil.</p>
+        </div>
+        <div class="sheep-gallery" id="sheep-gallery" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 9: GEZGİNLER & BAŞARI SIRALAMASI (TAKMA İSİM · NOT · RESİM · BAŞARI)
+    ========================================================== -->
+    <section class="section leaderboard-section" id="siralama">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">Gezginler</h2>
+          <p class="section-subtitle">
+            Kendine bir takma isim belirle; çözdüğün tüm bulmacalar, Tetris ve yapboz ilerlemen,
+            bıraktığın not ve çizdiğin koyun resmi aynı kartta birleşip sıralamada yerini alsın.
+          </p>
+        </div>
+
+        <!-- Traveler Identity / Nickname Setup -->
+        <div class="traveler-panel glass-card">
+          <form id="traveler-form" class="traveler-form">
+            <div class="traveler-form-top">
+              <div class="avatar-picker" role="group" aria-label="Sembol seç">
+                <button type="button" class="avatar-pick is-active" data-avatar="✦" title="Yıldız">✦</button>
+                <button type="button" class="avatar-pick" data-avatar="🦊" title="Tilki">🦊</button>
+                <button type="button" class="avatar-pick" data-avatar="🐎" title="At">🐎</button>
+                <button type="button" class="avatar-pick" data-avatar="🐋" title="Orka">🐋</button>
+                <button type="button" class="avatar-pick" data-avatar="✿" title="Çiçek">✿</button>
+                <button type="button" class="avatar-pick" data-avatar="☾" title="Ay">☾</button>
+                <button type="button" class="avatar-pick" data-avatar="♞" title="Satranç">♞</button>
+                <button type="button" class="avatar-pick" data-avatar="🐑" title="Koyun">🐑</button>
+              </div>
+            </div>
+            <div class="traveler-inputs">
+              <input type="text" id="traveler-nick" placeholder="Takma ismin (örn. YıldızGezgini)" maxlength="28" required />
+              <input type="text" id="traveler-note-input" placeholder="Sıralamada görünecek kısa notun..." maxlength="130" />
+              <button type="submit" class="btn btn-primary btn-sm">Profili Kaydet ✦</button>
+            </div>
+            <span class="traveler-saved-msg" id="traveler-saved-msg" aria-live="polite"></span>
+          </form>
+
+          <div id="traveler-summary" class="traveler-summary"></div>
+        </div>
+
+        <!-- Live Ranked Leaderboard -->
+        <div class="leaderboard-list" id="leaderboard-list" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         FRIENDS' HAND-DRAWN FLOWER GARDEN MEADOW
+    ========================================================== -->
+    <section class="garden-meadow-section" aria-label="Arkadaşlarımın benim için çizdiği çiçek bahçesi">
+      <div class="container">
+        <div class="meadow-head">
+          <span class="mono-xs">ARKADAŞLARIMIN ELİNDEN · ÇİÇEK BAHÇEM</span>
+          <p>Dostlarımın benim için çizdiği 36 çiçek, sayfanın dört bir yanında açıyor.</p>
+        </div>
+        <div class="garden-meadow" id="garden-meadow"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <strong class="footer-domain">retlaanesrun.com</strong>
+        <p>Nursena Alter · Çantanızdan her zaman bir tavşan çıkabileceğini bilmeniz dileğiyle, esen kalın.</p>
+      </div>
+
+      <div class="footer-socials" aria-label="Sosyal bağlantılar">
+        <a href="https://www.instagram.com/seranesrun/" target="_blank" rel="noopener noreferrer" class="social-pill" title="Instagram — @seranesrun">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+          <span>Instagram</span>
+        </a>
+        <a href="https://open.spotify.com/user/nursenalter?si=d555349b0f2c4cb7" target="_blank" rel="noopener noreferrer" class="social-pill" title="Spotify — nursenalter">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 10.2c2.8-.8 6-.6 8.5.7"/><path d="M8.7 13.1c2.2-.6 4.7-.4 6.8.6"/><path d="M9.4 15.8c1.7-.4 3.6-.3 5.1.5"/></svg>
+          <span>Spotify</span>
+        </a>
+        <a href="https://tr.linkedin.com/in/nursenaalter" target="_blank" rel="noopener noreferrer" class="social-pill" title="LinkedIn — Nursena Alter">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><line x1="8" y1="11" x2="8" y2="16"/><circle cx="8" cy="7.5" r="0.8" fill="currentColor" stroke="none"/><path d="M12 16v-5"/><path d="M12 13a2.5 2.5 0 0 1 5 0v3"/></svg>
+          <span>LinkedIn</span>
+        </a>
+        <a href="https://letterboxd.com/retlaanesrun/" target="_blank" rel="noopener noreferrer" class="social-pill" title="Letterboxd — retlaanesrun">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="7.5" cy="12" r="3.5"/><circle cx="12" cy="12" r="3.5"/><circle cx="16.5" cy="12" r="3.5"/></svg>
+          <span>Letterboxd</span>
+        </a>
+      </div>
+
+      <div class="footer-meta">
+        <code class="footer-morse">.... .- -.-- .- - .. / ... . ...-</code>
+        <span class="footer-copy">© <span id="year"></span> retlaanesrun · Tebessümle tasarlandı.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       FLOATING AMBIENT MUSIC PLAYER (Buckethead — Local MP3)
+  ========================================================== -->
+  <audio id="bg-audio" preload="auto" loop></audio>
+  <aside class="music-widget" id="music-widget" aria-label="Müzik oynatıcı">
+    <button type="button" class="music-play-btn" id="music-play-btn" aria-label="Müziği çal">▶</button>
+    <div class="music-meta">
+      <span class="music-title">Watching the Boats with My Dad</span>
+      <span class="music-status" id="music-status">Dinlemek için dokun · Buckethead</span>
+    </div>
+    <div class="music-eq" id="music-eq" aria-hidden="true">
+      <span></span><span></span><span></span>
+    </div>
+    <input type="range" class="music-volume" id="music-volume" min="0" max="100" value="48" aria-label="Ses düzeyi" title="Ses düzeyi" />
+  </aside>
+
+  <!-- =========================================================
+       MODAL: CLEAN LIGHTBOX (FLOWERS & PORTRAITS)
+  ========================================================== -->
+  <div class="modal-backdrop" id="flower-modal" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modal-flower-title">
+    <div class="modal-card modal-lightbox glass-card">
+      <button type="button" class="modal-close" id="flower-modal-close" aria-label="Pencereyi kapat">✕</button>
+      <div class="modal-lightbox-media">
+        <img id="modal-flower-img" src="" alt="" />
+      </div>
+      <div class="modal-lightbox-caption">
+        <h3 id="modal-flower-title"></h3>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL: MEKTUP OKUMA PENCERESİ (STATIONERY LETTER READER)
+  ========================================================== -->
+  <div class="modal-backdrop" id="letter-modal" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="letter-modal-subject">
+    <div class="modal-card modal-letter glass-card">
+      <button type="button" class="modal-close" id="letter-modal-close" aria-label="Mektubu kapat">✕</button>
+      <div class="letter-seal-badge">✉ POSTA KUTUSUNDAN BİR MEKTUP</div>
+      <h3 id="letter-modal-subject"></h3>
+      <div class="letter-modal-meta">
+        <span id="letter-modal-author"></span>
+        <span id="letter-modal-date"></span>
+      </div>
+      <div class="letter-modal-body" id="letter-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL: İÇSEL KEŞİFLER KODEKSİ (TASAVVUF × BDT)
+  ========================================================== -->
+  <div class="modal-backdrop" id="codex-modal" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="codex-title">
+    <div class="modal-card modal-codex glass-card">
+      <button type="button" class="modal-close" id="codex-modal-close" aria-label="Pencereyi kapat">✕</button>
+      <span class="mono-xs">RETLAANESRUN · TASAVVUF × BDT</span>
+      <h3 id="codex-title">Açılan İçsel Keşif Soruları</h3>
+      <p class="codex-intro">
+        Her bulmaca, kişinin kendi zihnini ve kalbini daha yakından tanımasına kapı aralayan iki soru sunar.
+      </p>
+      <div class="codex-list" id="codex-list"></div>
+      <div class="codex-finale" id="codex-finale" hidden></div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script defer src="js/data.js"></script>
+  <script defer src="js/sky.js"></script>
+  <script defer src="js/garden.js"></script>
+  <script defer src="js/wildlife.js"></script>
+  <script defer src="js/music.js"></script>
+  <script defer src="js/puzzles.js"></script>
+  <script defer src="js/tetris.js"></script>
+  <script defer src="js/tetris-puzzle.js"></script>
+  <script defer src="js/etymology.js"></script>
+  <script defer src="js/sheep.js"></script>
+  <script defer src="js/leaderboard.js"></script>
+  <script defer src="js/app.js"></script>
+</body>
+</html>
