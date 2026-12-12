@@ -2778,8 +2778,10 @@ html[data-theme="day"] .music-status {
     grid-template-columns: repeat(3, 1fr);
   }
 
-  .garden-border-layer {
-    display: none;
+  /* Keep friends' drawn flowers blooming softly along edges on tablets & phones too */
+  .garden-flora {
+    max-width: 72px;
+    opacity: 0.56;
   }
 }
 
@@ -4031,12 +4033,12 @@ html[data-theme="day"] .essay-heading {
 
 .essay-collapsible {
   position: relative;
-  overflow: hidden;
-  transition: max-height 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-  max-height: 2400px;
+  overflow: visible;
+  max-height: none;
 }
 
 .essay-collapsible.is-collapsed {
+  overflow: hidden;
   max-height: 215px;
 }
 
@@ -4114,4 +4116,78 @@ html[data-theme="day"] .social-pill svg {
 
 html[data-theme="day"] .footer-living-note {
   color: var(--rosegold-deep) !important;
+}
+
+
+/* =====================================================================
+   PUZZLE META ACTIONS · SOLID MOBILE MENU · MOBILE EDGE GARDEN POLISH
+===================================================================== */
+.puzzle-meta-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+@media (max-width: 760px) {
+  /* 100% solid opaque mobile dropdown menu — zero bleed-through */
+  .site-header {
+    z-index: 120;
+    background: #0f0c14;
+  }
+
+  html[data-theme="day"] .site-header {
+    background: #fbf5f6;
+  }
+
+  .site-nav {
+    position: fixed;
+    top: 74px;
+    left: 0;
+    right: 0;
+    z-index: 150;
+    background: #0f0c14 !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    border-bottom: 1px solid var(--border-strong);
+    box-shadow: 0 24px 48px rgba(0, 0, 0, 0.82);
+    padding: 18px 24px 26px;
+    gap: 6px;
+  }
+
+  html[data-theme="day"] .site-nav {
+    background: #fbf5f6 !important;
+    box-shadow: 0 20px 44px rgba(48, 22, 34, 0.2);
+  }
+
+  .site-nav a {
+    display: block;
+    width: 100%;
+    padding: 11px 6px;
+    border-bottom: 1px solid rgba(227, 168, 154, 0.14);
+    font-size: 1rem;
+  }
+
+  .site-nav a:last-child {
+    border-bottom: none;
+  }
+
+  /* Petite botanical drawings blooming down both screen edges on mobile */
+  .garden-border-layer {
+    display: block !important;
+    z-index: 1;
+  }
+
+  .garden-flora {
+    max-width: 54px !important;
+    opacity: 0.62;
+  }
+
+  .garden-left {
+    left: -12px;
+  }
+
+  .garden-right {
+    right: -12px;
+  }
 }

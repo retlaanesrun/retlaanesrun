@@ -1,13 +1,15 @@
 /* =====================================================================
-   retlaanesrun.com — Zihin Atölyesi (Ciphers & Tasavvuf × BDT Self-Discovery)
-   Every solved puzzle opens a pair of deep reflective questions blending
-   Cognitive Behavioral Therapy (BDT) & Tasavvuf for self-discovery.
+   retlaanesrun.com — Zihin Atölyesi (120+ Dynamic Puzzles Engine)
+   30 Mirror · 30 Morse · 30 Caesar · 30 4x4 Sudoku
+   Randomly serves fresh puzzles on every visit + "Yeni Bulmaca ↻" button.
+   Clean Codex completion state with ZERO unattributed quotes.
 ===================================================================== */
 
 (function () {
   window.Retla = window.Retla || {};
 
   const STORAGE_KEY = "retlaanesrun_unlocked_reflections_v2";
+  const SEEN_KEY = "retlaanesrun_seen_puzzles_v1";
   const TR_ALPHA = "ABCÇDEFGĞHIİJKLMNOÖPRSŞTUÜVYZ";
 
   function reverseString(str) {
@@ -22,6 +24,16 @@
       .replace(/\s+/g, " ");
   }
 
+  function foldTr(str) {
+    return normalizeAnswer(str)
+      .replace(/ç/g, "c")
+      .replace(/ğ/g, "g")
+      .replace(/ı/g, "i")
+      .replace(/ö/g, "o")
+      .replace(/ş/g, "s")
+      .replace(/ü/g, "u");
+  }
+
   function caesarShift(text, shift) {
     const len = TR_ALPHA.length;
     const normShift = ((shift % len) + len) % len;
@@ -34,6 +46,14 @@
       .join("");
   }
 
+  function wordToMorseArray(word) {
+    const map = window.Retla.DATA.morseMap;
+    return Array.from(word.toUpperCase()).map(function (ch, idx) {
+      return { idx: idx + 1, letter: ch, code: map[ch] || "" };
+    }).filter(function (x) { return x.code; });
+  }
+
+  // Persistent unlocked categories (for 5/5 Codex progress)
   let unlocked = new Set();
   try {
     const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
@@ -42,29 +62,73 @@
     unlocked = new Set();
   }
 
-  function saveUnlocked() {
+  // Persistent recently-seen puzzle indices per category so visits stay fresh
+  let seenMap = { mirror: [], morse: [], caesar: [], sudoku: [] };
+  try {
+    const s = JSON.parse(localStorage.getItem(SEEN_KEY) || "null");
+    if (s && typeof s === "object") seenMap = Object.assign(seenMap, s);
+  } catch (e) {
+    // ignore
+  }
+
+  function saveState() {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(Array.from(unlocked)));
+      localStorage.setItem(SEEN_KEY, JSON.stringify(seenMap));
     } catch (e) {
       // ignore
     }
   }
 
-  function renderVirtueCard(container, key) {
-    const item = window.Retla.DATA.virtues[key];
-    if (!container || !item) return;
+  function pickFreshIndex(category, total, currentIdx) {
+    const history = Array.isArray(seenMap[category]) ? seenMap[category] : [];
+    let pool = [];
+    for (let i = 0; i < total; i++) {
+      if (i !== currentIdx && !history.includes(i)) pool.push(i);
+    }
+    if (pool.length === 0) {
+      seenMap[category] = [];
+      for (let i = 0; i < total; i++) {
+        if (i !== currentIdx) pool.push(i);
+      }
+    }
+    const chosen = pool[Math.floor(Math.random() * pool.length)];
+    seenMap[category].push(chosen);
+    if (seenMap[category].length >= total) seenMap[category] = [chosen];
+    saveState();
+    return chosen;
+  }
+
+  function pickReflection(seedIndex) {
+    const list = (window.Retla.PUZZLE_BANK && window.Retla.PUZZLE_BANK.reflections) || [];
+    if (list.length === 0) return null;
+    const idx = typeof seedIndex === "number"
+      ? Math.abs(seedIndex) % list.length
+      : Math.floor(Math.random() * list.length);
+    return list[idx];
+  }
+
+  function renderReflectionCard(container, categoryKey, seedIndex) {
+    if (!container) return;
+    const base = window.Retla.DATA.virtues[categoryKey];
+    const refl = pickReflection(seedIndex);
+    const title = (refl && refl.title) || (base && base.title) || "İçsel Keşif";
+    const cbtQ = (refl && refl.cbtQuestion) || (base && base.cbtQuestion) || "";
+    const sufiQ = (refl && refl.sufiQuestion) || (base && base.sufiQuestion) || "";
+    const seal = (base && base.seal) || "İçsel Keşif";
+
     container.hidden = false;
     container.innerHTML =
-      '<span class="mono-xs">✦ ' + item.seal + " AÇILDI</span>" +
-      "<h4>" + item.title + "</h4>" +
+      '<span class="mono-xs">✦ ' + seal + " AÇILDI</span>" +
+      "<h4>" + title + "</h4>" +
       '<div class="reflection-pair">' +
         '<div class="reflection-q">' +
-          '<span class="rq-tag rq-cbt">' + item.cbtLabel + "</span>" +
-          "<p>" + item.cbtQuestion + "</p>" +
+          '<span class="rq-tag rq-cbt">BDT · Zihin Aynası</span>' +
+          "<p>" + cbtQ + "</p>" +
         "</div>" +
         '<div class="reflection-q">' +
-          '<span class="rq-tag rq-sufi">' + item.sufiLabel + "</span>" +
-          "<p>" + item.sufiQuestion + "</p>" +
+          '<span class="rq-tag rq-sufi">Tasavvuf · Gönül Aynası</span>' +
+          "<p>" + sufiQ + "</p>" +
         "</div>" +
       "</div>";
   }
@@ -79,14 +143,12 @@
       if (unlocked.has(key)) {
         if (tab) tab.classList.add("is-solved");
         if (status) status.textContent = "✦ Açıldı";
-        const revealEl = document.getElementById("reveal-" + key);
-        if (revealEl && revealEl.hidden) renderVirtueCard(revealEl, key);
       }
     });
 
     if (unlocked.has("tetris")) {
       const tRev = document.getElementById("reveal-tetris");
-      if (tRev && tRev.hidden) renderVirtueCard(tRev, "tetris");
+      if (tRev && tRev.hidden) renderReflectionCard(tRev, "tetris", 4);
     }
 
     const listEl = document.getElementById("codex-list");
@@ -101,7 +163,7 @@
             '<div class="codex-item ' + (isOpen ? "is-unlocked" : "") + '">' +
               "<div>" +
                 "<strong>" + (isOpen ? "✦ " + item.title : "🔒 " + item.seal) + "</strong>" +
-                "<span>" + (isOpen ? item.cbtQuestion : "Bu içsel keşif sorusunu açmak için ilgili bulmacayı çöz.") + "</span>" +
+                "<span>" + (isOpen ? item.cbtQuestion : "Bu keşif kapısını açmak için ilgili kategoriden bir bulmaca çöz.") + "</span>" +
               "</div>" +
               '<span class="mono-xs">' + (isOpen ? "AÇIK" : "KİLİTLİ") + "</span>" +
             "</div>"
@@ -110,23 +172,23 @@
         .join("");
     }
 
+    // Clean completion state with ZERO unattributed quote
     if (finaleEl) {
       if (unlocked.size >= 5) {
         finaleEl.hidden = false;
         finaleEl.innerHTML =
-          '<span class="mono-xs">✦ BEŞ KAPI DA AÇILDI ✦</span>' +
-          '<p style="margin:8px 0 0;"><strong>Kendine doğru çıktığın bu kısa yolculuk için teşekkürler.</strong> ' +
-          "Bazı soruların cevabı hemen gelmez; ama o soruyu kalbinde taşımak bile insanı dönüştürür. — <em>Nursena Alter</em></p>";
+          '<span class="mono-xs">✦ 5 / 5 KEŞİF TAMAMLANDI ✦</span>' +
+          '<p style="margin:6px 0 0;">Tüm bulmaca kategorilerinden en az birer kapıyı açtın. Dilersen her kategorideki diğer bulmacaları da çözmeye devam edebilirsin.</p>';
       } else {
         finaleEl.hidden = true;
       }
     }
   }
 
-  function unlockVirtue(key) {
+  function unlockVirtue(key, seedIndex) {
     unlocked.add(key);
-    saveUnlocked();
-    renderVirtueCard(document.getElementById("reveal-" + key), key);
+    saveState();
+    renderReflectionCard(document.getElementById("reveal-" + key), key, seedIndex);
     updateCodexUI();
     if (window.Retla.leaderboard && typeof window.Retla.leaderboard.recordPuzzle === "function") {
       window.Retla.leaderboard.recordPuzzle(key);
@@ -138,6 +200,10 @@
   window.Retla.updateCodexUI = updateCodexUI;
 
   document.addEventListener("DOMContentLoaded", function () {
+    const BANK = window.Retla.PUZZLE_BANK;
+    if (!BANK) return;
+
+    // Tab switching
     const tabs = document.querySelectorAll(".puzzle-tab");
     const panels = document.querySelectorAll(".puzzle-panel");
 
@@ -158,62 +224,130 @@
     });
 
     // ---------------------------------------------------------------
-    // PUZZLE 1: MIRROR CIPHER (Tersten Yazı) -> Answer: İNSAN / BEN / KENDİM
+    // 1) AYNA YAZISI (30 PUZZLES)
     // ---------------------------------------------------------------
-    const mirrorNormalRiddle = "“Maskeni çıkardığında aynada kalan, evrenin en mucizevi bulmacası kimdir?”";
-    const mirrorReversedRiddle = reverseString(mirrorNormalRiddle);
     const mirrorTextEl = document.getElementById("mirror-puzzle-text");
+    const mirrorNumEl = document.getElementById("mirror-num");
     const mirrorPeekBtn = document.getElementById("mirror-peek-btn");
+    const mirrorNewBtn = document.getElementById("mirror-new-btn");
     const mirrorForm = document.getElementById("form-mirror");
     const mirrorInput = document.getElementById("input-mirror");
     const mirrorFeedback = document.getElementById("feedback-mirror");
+    const mirrorReveal = document.getElementById("reveal-mirror");
 
-    if (mirrorTextEl) mirrorTextEl.textContent = mirrorReversedRiddle;
-
+    let mirrorIdx = -1;
+    let currentMirror = null;
+    let currentMirrorReversed = "";
     let peekTimer = null;
+
+    function loadMirrorPuzzle() {
+      clearTimeout(peekTimer);
+      mirrorIdx = pickFreshIndex("mirror", BANK.mirror.length, mirrorIdx);
+      currentMirror = BANK.mirror[mirrorIdx];
+      currentMirrorReversed = reverseString(currentMirror.riddle);
+
+      if (mirrorTextEl) mirrorTextEl.textContent = currentMirrorReversed;
+      if (mirrorNumEl) mirrorNumEl.textContent = "Bulmaca #" + (mirrorIdx + 1) + " / " + BANK.mirror.length;
+      if (mirrorPeekBtn) mirrorPeekBtn.textContent = "Ayna İpucunu Aç (Kısa Süreliğine Çevir)";
+      if (mirrorInput) mirrorInput.value = "";
+      if (mirrorFeedback) { mirrorFeedback.textContent = ""; mirrorFeedback.className = "puzzle-feedback"; }
+      if (mirrorReveal) mirrorReveal.hidden = true;
+    }
+
     if (mirrorPeekBtn && mirrorTextEl) {
       mirrorPeekBtn.addEventListener("click", function () {
+        if (!currentMirror) return;
         clearTimeout(peekTimer);
-        mirrorTextEl.textContent = mirrorNormalRiddle;
+        mirrorTextEl.textContent = currentMirror.riddle;
         mirrorPeekBtn.textContent = "Aynada okunuyor... (3 sn)";
         peekTimer = setTimeout(function () {
-          mirrorTextEl.textContent = mirrorReversedRiddle;
+          mirrorTextEl.textContent = currentMirrorReversed;
           mirrorPeekBtn.textContent = "Ayna İpucunu Aç (Kısa Süreliğine Çevir)";
         }, 3200);
       });
     }
 
+    if (mirrorNewBtn) mirrorNewBtn.addEventListener("click", loadMirrorPuzzle);
+
     if (mirrorForm) {
       mirrorForm.addEventListener("submit", function (e) {
         e.preventDefault();
-        const ans = normalizeAnswer(mirrorInput.value);
-        const accepted = ["insan", "ben", "kendim", "özüm", "ozum", "öz", "oz", "human"];
-        if (accepted.includes(ans)) {
+        if (!currentMirror) return;
+        const ansFolded = foldTr(mirrorInput.value);
+        const match = currentMirror.answers.some(function (a) {
+          return foldTr(a) === ansFolded;
+        });
+        if (match) {
           mirrorFeedback.className = "puzzle-feedback is-success";
-          mirrorFeedback.textContent = "✦ Kapı açıldı! Şimdi bu iki soruyu kendine sakince sorabilirsin:";
-          unlockVirtue("mirror");
+          mirrorFeedback.textContent = "✦ Doğru! Şimdi kendine sakince sorabileceğin iki soru açıldı:";
+          unlockVirtue("mirror", mirrorIdx);
         } else {
           mirrorFeedback.className = "puzzle-feedback is-error";
-          mirrorFeedback.textContent = "Yaklaştın — ipucu: evrenin en karmaşık ve mucizevi bulmacası (İnsan / Ben / Kendim).";
+          mirrorFeedback.textContent = "Henüz değil — ipucu: " + currentMirror.hint;
         }
       });
     }
 
+    loadMirrorPuzzle();
+
     // ---------------------------------------------------------------
-    // PUZZLE 2: MORSE STARS -> SABIR (... / .- / -... / .. / .-.)
+    // 2) MORS YILDIZLARI (30 PUZZLES)
     // ---------------------------------------------------------------
     const morseStar = document.getElementById("morse-star");
     const morseLabel = document.getElementById("morse-live-label");
+    const morseCodeEl = document.getElementById("morse-code-text");
+    const morseNumEl = document.getElementById("morse-num");
     const morsePlayBtn = document.getElementById("morse-play-btn");
+    const morseNewBtn = document.getElementById("morse-new-btn");
     const morseSoundCheck = document.getElementById("morse-sound-check");
     const morseChartToggle = document.getElementById("morse-chart-toggle");
     const morseRef = document.getElementById("morse-reference");
     const morseForm = document.getElementById("form-morse");
     const morseInput = document.getElementById("input-morse");
     const morseFeedback = document.getElementById("feedback-morse");
+    const morseReveal = document.getElementById("reveal-morse");
 
+    // Populate complete A-Z Morse chart so all 30 words are cleanly decodable
+    if (morseRef && window.Retla.DATA && window.Retla.DATA.morseMap) {
+      const alpha = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
+      morseRef.innerHTML = alpha
+        .map(function (ch) {
+          return "<span><strong>" + ch + "</strong> " + window.Retla.DATA.morseMap[ch] + "</span>";
+        })
+        .join("");
+    }
+
+    let morseIdx = -1;
+    let currentMorse = null;
+    let currentMorseSeq = [];
     let morsePlaying = false;
+    let morseRunId = 0;
     let audioCtx = null;
+
+    function loadMorsePuzzle() {
+      morseRunId++;
+      morsePlaying = false;
+      if (morsePlayBtn) morsePlayBtn.disabled = false;
+      if (morseStar) morseStar.classList.remove("is-lit");
+
+      morseIdx = pickFreshIndex("morse", BANK.morse.length, morseIdx);
+      currentMorse = BANK.morse[morseIdx];
+      currentMorseSeq = wordToMorseArray(currentMorse.word);
+
+      if (morseCodeEl) {
+        morseCodeEl.textContent = currentMorseSeq.map(function (x) { return x.code; }).join("  /  ");
+      }
+      if (morseNumEl) {
+        morseNumEl.textContent = "Bulmaca #" + (morseIdx + 1) + " / " + BANK.morse.length + " (" + currentMorseSeq.length + " harf)";
+      }
+      if (morseLabel) morseLabel.textContent = "Hazır · Sinyali başlat";
+      if (morseInput) {
+        morseInput.value = "";
+        morseInput.placeholder = currentMorseSeq.length + " harfli kelimeyi yaz...";
+      }
+      if (morseFeedback) { morseFeedback.textContent = ""; morseFeedback.className = "puzzle-feedback"; }
+      if (morseReveal) morseReveal.hidden = true;
+    }
 
     function beep(durationMs) {
       if (!morseSoundCheck || !morseSoundCheck.checked) return;
@@ -235,7 +369,7 @@
         osc.start();
         osc.stop(audioCtx.currentTime + durationMs / 1000 + 0.02);
       } catch (e) {
-        // Audio optional
+        // optional audio
       }
     }
 
@@ -244,25 +378,19 @@
     }
 
     async function playMorseSequence() {
-      if (morsePlaying) return;
+      if (morsePlaying || !currentMorseSeq.length) return;
+      const myRun = ++morseRunId;
       morsePlaying = true;
       if (morsePlayBtn) morsePlayBtn.disabled = true;
 
-      const letters = [
-        { idx: 1, code: "..." },
-        { idx: 2, code: ".-" },
-        { idx: 3, code: "-..." },
-        { idx: 4, code: ".." },
-        { idx: 5, code: ".-." }
-      ];
-      const dot = 150;
-
-      for (let i = 0; i < letters.length; i++) {
-        const item = letters[i];
-        if (morseLabel) morseLabel.textContent = "Harf " + item.idx + "/5 iletiliyor...";
+      const dot = 145;
+      for (let i = 0; i < currentMorseSeq.length; i++) {
+        if (myRun !== morseRunId) return;
+        const item = currentMorseSeq[i];
+        if (morseLabel) morseLabel.textContent = "Harf " + item.idx + "/" + currentMorseSeq.length + " iletiliyor...";
         for (let j = 0; j < item.code.length; j++) {
-          const sym = item.code[j];
-          const dur = sym === "." ? dot : dot * 3;
+          if (myRun !== morseRunId) return;
+          const dur = item.code[j] === "." ? dot : dot * 3;
           if (morseStar) morseStar.classList.add("is-lit");
           beep(dur);
           await wait(dur);
@@ -272,12 +400,15 @@
         await wait(dot * 3);
       }
 
-      if (morseLabel) morseLabel.textContent = "Sinyal tamamlandı · Tekrar dinleyebilirsin";
-      if (morsePlayBtn) morsePlayBtn.disabled = false;
-      morsePlaying = false;
+      if (myRun === morseRunId) {
+        if (morseLabel) morseLabel.textContent = "Sinyal tamamlandı · Tekrar dinleyebilirsin";
+        if (morsePlayBtn) morsePlayBtn.disabled = false;
+        morsePlaying = false;
+      }
     }
 
     if (morsePlayBtn) morsePlayBtn.addEventListener("click", playMorseSequence);
+    if (morseNewBtn) morseNewBtn.addEventListener("click", loadMorsePuzzle);
     if (morseChartToggle && morseRef) {
       morseChartToggle.addEventListener("click", function () {
         morseRef.hidden = !morseRef.hidden;
@@ -287,65 +418,87 @@
     if (morseForm) {
       morseForm.addEventListener("submit", function (e) {
         e.preventDefault();
-        const ans = normalizeAnswer(morseInput.value);
-        if (ans === "sabır" || ans === "sabir" || ans === "patience") {
+        if (!currentMorse) return;
+        const ansFolded = foldTr(morseInput.value);
+        const ok = currentMorse.answers.some(function (a) { return foldTr(a) === ansFolded; });
+        if (ok) {
           morseFeedback.className = "puzzle-feedback is-success";
-          morseFeedback.textContent = "✦ Sinyal çözüldü (SABIR)! İşte durup düşünmen için iki soru:";
-          unlockVirtue("morse");
+          morseFeedback.textContent = "✦ Sinyal çözüldü (" + currentMorse.word + ")!";
+          unlockVirtue("morse", morseIdx + 3);
         } else {
           morseFeedback.className = "puzzle-feedback is-error";
-          morseFeedback.textContent = "Sinyal tam tutmadı. Mors Tablosu’nu açıp 5 harfi eşleştirebilirsin!";
+          morseFeedback.textContent = "Sinyal tam tutmadı. Mors Tablosu’nu açıp " + currentMorseSeq.length + " harfi tek tek eşleştirebilirsin!";
         }
       });
     }
 
-    // ---------------------------------------------------------------
-    // PUZZLE 3: CAESAR CIPHER (+7) -> "DÜŞÜNCE KALBİN AYNASIDIR"
-    // ---------------------------------------------------------------
-    const caesarPlain = "DÜŞÜNCE KALBİN AYNASIDIR";
-    const SECRET_SHIFT = 7;
-    const caesarCiphertext = caesarShift(caesarPlain, SECRET_SHIFT);
+    loadMorsePuzzle();
 
+    // ---------------------------------------------------------------
+    // 3) SEZAR ÇARKI (30 PUZZLES × RANDOM SHIFT)
+    // ---------------------------------------------------------------
     const caesarEncodedEl = document.getElementById("caesar-encoded");
     const caesarPreviewEl = document.getElementById("caesar-preview");
     const caesarSlider = document.getElementById("caesar-slider");
     const caesarShiftVal = document.getElementById("caesar-shift-val");
+    const caesarNumEl = document.getElementById("caesar-num");
+    const caesarNewBtn = document.getElementById("caesar-new-btn");
     const caesarForm = document.getElementById("form-caesar");
     const caesarInput = document.getElementById("input-caesar");
     const caesarFeedback = document.getElementById("feedback-caesar");
+    const caesarReveal = document.getElementById("reveal-caesar");
+
+    let caesarIdx = -1;
+    let currentCaesar = null;
+    let currentCiphertext = "";
 
     function updateCaesarPreview() {
       if (!caesarSlider) return;
       const val = Number(caesarSlider.value);
       if (caesarShiftVal) caesarShiftVal.textContent = String(val);
       if (caesarPreviewEl) {
-        caesarPreviewEl.textContent = caesarShift(caesarCiphertext, -val);
+        caesarPreviewEl.textContent = caesarShift(currentCiphertext, -val);
       }
     }
 
-    if (caesarEncodedEl) caesarEncodedEl.textContent = caesarCiphertext;
-    if (caesarSlider) {
-      caesarSlider.addEventListener("input", updateCaesarPreview);
+    function loadCaesarPuzzle() {
+      caesarIdx = pickFreshIndex("caesar", BANK.caesar.length, caesarIdx);
+      currentCaesar = BANK.caesar[caesarIdx];
+      const randomShift = 3 + Math.floor(Math.random() * 22); // 3..24
+      currentCiphertext = caesarShift(currentCaesar.plain, randomShift);
+
+      if (caesarEncodedEl) caesarEncodedEl.textContent = currentCiphertext;
+      if (caesarNumEl) caesarNumEl.textContent = "Bulmaca #" + (caesarIdx + 1) + " / " + BANK.caesar.length;
+      if (caesarSlider) caesarSlider.value = "0";
+      if (caesarInput) caesarInput.value = "";
+      if (caesarFeedback) { caesarFeedback.textContent = ""; caesarFeedback.className = "puzzle-feedback"; }
+      if (caesarReveal) caesarReveal.hidden = true;
       updateCaesarPreview();
     }
+
+    if (caesarSlider) caesarSlider.addEventListener("input", updateCaesarPreview);
+    if (caesarNewBtn) caesarNewBtn.addEventListener("click", loadCaesarPuzzle);
 
     if (caesarForm) {
       caesarForm.addEventListener("submit", function (e) {
         e.preventDefault();
-        const ans = normalizeAnswer(caesarInput.value);
-        if (ans === "düşünce" || ans === "dusunce" || ans === "düşünce kalbin aynasıdır") {
+        if (!currentCaesar) return;
+        const ansFolded = foldTr(caesarInput.value);
+        if (ansFolded === foldTr(currentCaesar.answer) || ansFolded === foldTr(currentCaesar.plain)) {
           caesarFeedback.className = "puzzle-feedback is-success";
-          caesarFeedback.textContent = "✦ Şifre çözüldü! “DÜŞÜNCE KALBİN AYNASIDIR.”";
-          unlockVirtue("caesar");
+          caesarFeedback.textContent = "✦ Şifre çözüldü! “" + currentCaesar.plain + "”";
+          unlockVirtue("caesar", caesarIdx + 5);
         } else {
           caesarFeedback.className = "puzzle-feedback is-error";
-          caesarFeedback.textContent = "Kaydırma çubuğunu hareket ettirip cümleyi oku; ilk kelime cevap!";
+          caesarFeedback.textContent = "Kaydırma çubuğunu hareket ettirip anlamlı cümleyi bul; ilk kelime cevap!";
         }
       });
     }
 
+    loadCaesarPuzzle();
+
     // ---------------------------------------------------------------
-    // PUZZLE 4: 4x4 ELEMENTAL SUDOKU
+    // 4) ELEMENT SUDOKUSU (30 VERIFIED 4x4 GRIDS)
     // ---------------------------------------------------------------
     const SYMBOLS = [
       { id: 0, char: "", cls: "" },
@@ -355,24 +508,23 @@
       { id: 4, char: "≈", cls: "sym-wave", name: "Dalga" }
     ];
 
-    const INITIAL_SUDOKU = [
-      1, 0, 3, 0,
-      0, 4, 0, 2,
-      2, 0, 4, 0,
-      0, 3, 0, 1
-    ];
-
-    let board = INITIAL_SUDOKU.slice();
     const sudokuGrid = document.getElementById("sudoku-grid");
+    const sudokuNumEl = document.getElementById("sudoku-num");
     const sudokuCheckBtn = document.getElementById("sudoku-check-btn");
     const sudokuResetBtn = document.getElementById("sudoku-reset-btn");
+    const sudokuNewBtn = document.getElementById("sudoku-new-btn");
     const sudokuFeedback = document.getElementById("feedback-sudoku");
+    const sudokuReveal = document.getElementById("reveal-sudoku");
+
+    let sudokuIdx = -1;
+    let initialSudoku = [];
+    let board = [];
 
     function renderSudoku() {
       if (!sudokuGrid) return;
       sudokuGrid.innerHTML = "";
       board.forEach(function (val, idx) {
-        const fixed = INITIAL_SUDOKU[idx] !== 0;
+        const fixed = initialSudoku[idx] !== 0;
         const sym = SYMBOLS[val];
         const cell = document.createElement("button");
         cell.type = "button";
@@ -388,6 +540,16 @@
         }
         sudokuGrid.appendChild(cell);
       });
+    }
+
+    function loadSudokuPuzzle() {
+      sudokuIdx = pickFreshIndex("sudoku", BANK.sudoku.length, sudokuIdx);
+      initialSudoku = BANK.sudoku[sudokuIdx].slice();
+      board = initialSudoku.slice();
+      if (sudokuNumEl) sudokuNumEl.textContent = "Bulmaca #" + (sudokuIdx + 1) + " / " + BANK.sudoku.length;
+      if (sudokuFeedback) { sudokuFeedback.textContent = ""; sudokuFeedback.className = "puzzle-feedback"; }
+      if (sudokuReveal) sudokuReveal.hidden = true;
+      renderSudoku();
     }
 
     function isSudokuValid() {
@@ -413,15 +575,13 @@
       return { ok: true };
     }
 
-    if (sudokuGrid) renderSudoku();
-
     if (sudokuCheckBtn) {
       sudokuCheckBtn.addEventListener("click", function () {
         const res = isSudokuValid();
         if (res.ok) {
           sudokuFeedback.className = "puzzle-feedback is-success";
-          sudokuFeedback.textContent = "✦ Denge kuruldu! İşte içsel bütünlük üzerine iki soru:";
-          unlockVirtue("sudoku");
+          sudokuFeedback.textContent = "✦ Denge kuruldu! İşte kendine sorabileceğin iki soru:";
+          unlockVirtue("sudoku", sudokuIdx + 7);
         } else {
           sudokuFeedback.className = "puzzle-feedback is-error";
           sudokuFeedback.textContent = res.reason;
@@ -431,12 +591,15 @@
 
     if (sudokuResetBtn) {
       sudokuResetBtn.addEventListener("click", function () {
-        board = INITIAL_SUDOKU.slice();
+        board = initialSudoku.slice();
         renderSudoku();
         if (sudokuFeedback) sudokuFeedback.textContent = "";
       });
     }
 
+    if (sudokuNewBtn) sudokuNewBtn.addEventListener("click", loadSudokuPuzzle);
+
+    loadSudokuPuzzle();
     updateCodexUI();
   });
 })();

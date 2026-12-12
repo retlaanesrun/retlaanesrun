@@ -70,11 +70,17 @@
     document.body.appendChild(stage);
 
     const creatures = [
-      { type: "fox", svg: SVG_FOX, yPct: 16, speed: 0.44, dir: 1, scale: 0.88, pauseEvery: 520 },
-      { type: "horse", svg: SVG_HORSE, yPct: 38, speed: 0.72, dir: -1, scale: 0.92, pauseEvery: 900 },
-      { type: "orca", svg: SVG_ORCA, yPct: 62, speed: 0.56, dir: 1, scale: 1.0, waveAmp: 14 },
-      { type: "fox", svg: SVG_FOX, yPct: 80, speed: 0.38, dir: -1, scale: 0.76, pauseEvery: 640 },
-      { type: "orca", svg: SVG_ORCA, yPct: 91, speed: 0.48, dir: -1, scale: 0.84, waveAmp: 12 }
+      { type: "fox",   svg: SVG_FOX,   yPct: 11, speed: 0.44, dir:  1, scale: 0.84, pauseEvery: 500 },
+      { type: "horse", svg: SVG_HORSE, yPct: 21, speed: 0.74, dir: -1, scale: 0.88, pauseEvery: 860 },
+      { type: "orca",  svg: SVG_ORCA,  yPct: 31, speed: 0.54, dir:  1, scale: 0.94, waveAmp: 13 },
+      { type: "fox",   svg: SVG_FOX,   yPct: 40, speed: 0.39, dir: -1, scale: 0.78, pauseEvery: 610 },
+      { type: "horse", svg: SVG_HORSE, yPct: 49, speed: 0.68, dir:  1, scale: 0.92, pauseEvery: 920 },
+      { type: "orca",  svg: SVG_ORCA,  yPct: 58, speed: 0.58, dir: -1, scale: 1.00, waveAmp: 14 },
+      { type: "fox",   svg: SVG_FOX,   yPct: 67, speed: 0.46, dir:  1, scale: 0.82, pauseEvery: 540 },
+      { type: "horse", svg: SVG_HORSE, yPct: 75, speed: 0.71, dir: -1, scale: 0.84, pauseEvery: 840 },
+      { type: "fox",   svg: SVG_FOX,   yPct: 82, speed: 0.36, dir: -1, scale: 0.74, pauseEvery: 680 },
+      { type: "horse", svg: SVG_HORSE, yPct: 88, speed: 0.64, dir:  1, scale: 0.80, pauseEvery: 950 },
+      { type: "orca",  svg: SVG_ORCA,  yPct: 93, speed: 0.48, dir:  1, scale: 0.86, waveAmp: 11 }
     ];
 
     const actors = creatures.map(function (cfg, idx) {
