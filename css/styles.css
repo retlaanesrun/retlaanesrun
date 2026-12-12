@@ -4104,3 +4104,14 @@ html[data-theme="day"] .essay-heading {
 html[data-theme="day"] .social-pill svg {
   color: var(--rosegold-deep);
 }
+
+.footer-living-note {
+  margin-top: 6px !important;
+  font-style: italic;
+  color: var(--rosegold) !important;
+  font-size: 0.88rem !important;
+}
+
+html[data-theme="day"] .footer-living-note {
+  color: var(--rosegold-deep) !important;
+}
