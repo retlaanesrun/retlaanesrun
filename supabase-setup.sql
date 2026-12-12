@@ -65,3 +65,10 @@ create policy "Public insert travelers" on public.travelers for insert with chec
 
 drop policy if exists "Public update travelers" on public.travelers;
 create policy "Public update travelers" on public.travelers for update using (true) with check (true);
+
+-- Explicit role grants for Supabase publishable (anon) API access
+grant usage on schema public to anon, authenticated;
+grant select, insert on public.letters to anon, authenticated;
+grant select, insert on public.sheep to anon, authenticated;
+grant select, insert, update on public.travelers to anon, authenticated;
+grant usage, select on all sequences in schema public to anon, authenticated;
