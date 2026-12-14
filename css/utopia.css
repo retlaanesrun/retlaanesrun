@@ -1,0 +1,649 @@
+/* =====================================================================
+   retlaanesrun.com — Enchanted Watercolor Fairy World (css/utopia.css)
+   - Airy watercolor garden & sunlit valley-river washes across sections
+   - TRUE Cloud-Shaped Message Balloons (envelope IS a fluffy cloud!)
+   - Moving lanterns, fairy treehouses, fairies, gnomes, mushrooms,
+     weeping willows, fawn, stag, frog, ferret, squirrel, hedgehog,
+     swan waterfall, wildflower meadows & digging ant tunnels!
+===================================================================== */
+
+/* ---------------------------------------------------------------------
+   1. AIRY ENCHANTED WATERCOLOR PALETTE (DAY DEFAULT)
+---------------------------------------------------------------------- */
+html[data-theme="day"] {
+  --bg: #f6f3f1;
+  --bg-elev: #fdfaf8;
+  --bg-card: rgba(255, 253, 251, 0.85);
+  --bg-card-strong: rgba(255, 253, 251, 0.96);
+  --bg-input: rgba(251, 248, 246, 0.92);
+
+  --text: #2c2429;
+  --text-muted: #52434b;
+  --text-soft: #7b6670;
+
+  --rosegold: #c98689;
+  --rosegold-bright: #e3a89a;
+  --rosegold-deep: #8b4d58;
+  --dustypink: #d99aa8;
+
+  --border: rgba(188, 146, 152, 0.34);
+  --border-strong: rgba(188, 128, 134, 0.56);
+  --shadow: 0 18px 44px rgba(104, 72, 82, 0.11), 0 2px 10px rgba(255, 255, 255, 0.72);
+  --gradient-rosegold: linear-gradient(135deg, #e7b7b4 0%, #c98689 52%, #b06e77 100%);
+}
+
+html[data-theme="day"] body {
+  background:
+    radial-gradient(960px circle at 18% 8%, rgba(169, 217, 248, 0.42), transparent 62%),
+    radial-gradient(840px circle at 84% 16%, rgba(246, 212, 222, 0.35), transparent 60%),
+    linear-gradient(
+      180deg,
+      #dff1fc 0%,
+      #f2f6fa 14%,
+      #faf4f5 30%,
+      #f4f8ee 52%,
+      #eaf4e7 74%,
+      #d4ebca 91%,
+      #add998 100%
+    );
+}
+
+/* Soft Painterly Watercolor World Backdrops Behind Every Zone */
+html[data-theme="day"] .hero::before,
+html[data-theme="day"] #bulmacalar::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("../assets/watercolor/garden-backdrop.jpg") center / cover no-repeat;
+  opacity: 0.24;
+  pointer-events: none;
+  z-index: -1;
+  -webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.65) 78%, transparent 100%);
+  mask-image: linear-gradient(180deg, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.65) 78%, transparent 100%);
+}
+
+/* Her Sunlit Watercolor Valley & River Landscape Flowing Across Mid & Lower Sections! */
+html[data-theme="day"] #tetris::before,
+html[data-theme="day"] #mektup::before,
+html[data-theme="day"] #koyun::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("../assets/enchanted/valley-river-bg.jpg") center / cover no-repeat;
+  opacity: 0.22;
+  pointer-events: none;
+  z-index: -1;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.75) 18%, rgba(0,0,0,0.75) 82%, transparent 100%);
+  mask-image: linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.75) 18%, rgba(0,0,0,0.75) 82%, transparent 100%);
+}
+
+/* Enchanted Moonlit Fairy Forest when toggled to Night (☾) */
+html[data-theme="night"] body {
+  background: linear-gradient(
+    180deg,
+    #0e1526 0%,
+    #151f36 35%,
+    #182538 68%,
+    #162a26 92%,
+    #1b271e 100%
+  );
+}
+
+/* Airy Translucent Header */
+html[data-theme="day"] .site-header {
+  background: rgba(253, 249, 248, 0.8);
+  border-bottom: 1px solid rgba(188, 146, 152, 0.28);
+  box-shadow: 0 6px 24px rgba(104, 72, 82, 0.08);
+}
+
+html[data-theme="day"] .brand-word {
+  background: linear-gradient(135deg, #6e3f49, #a9636d, #7d4753);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+html[data-theme="day"] .site-nav a { color: #46373f; font-weight: 500; }
+html[data-theme="day"] .site-nav a:hover { color: #9e4f5d; }
+
+html[data-theme="day"] .codex-pill {
+  background: rgba(255, 252, 250, 0.88);
+  border-color: rgba(188, 128, 134, 0.42);
+  color: #3a2d34;
+}
+
+html[data-theme="day"] .icon-btn {
+  background: rgba(255, 252, 250, 0.9);
+  border-color: rgba(188, 128, 134, 0.38);
+  color: #9b525f;
+}
+
+/* ---------------------------------------------------------------------
+   2. SOFT STORYBOOK CARDS & TRUE CLOUD-SHAPED MESSAGE BALLOONS
+      ("Mesaj balonlarının üzerlerine bulut ekleme; kendileri bulut olsun!")
+---------------------------------------------------------------------- */
+html[data-theme="day"] .glass-card {
+  position: relative;
+  background: rgba(255, 253, 251, 0.86);
+  border: 1.5px solid rgba(255, 255, 255, 0.92);
+  border-radius: 30px 34px 28px 32px;
+  box-shadow:
+    0 18px 42px rgba(108, 86, 102, 0.11),
+    0 0 0 1px rgba(188, 146, 152, 0.22),
+    inset 0 2px 12px rgba(255, 255, 255, 0.92);
+}
+
+/* TRUE CLOUD-SHAPED MESSAGE BALLOONS (Posta Kutusu — NO Rectangle Box!) */
+.mailbox-envelopes {
+  gap: 34px 24px;
+  padding-top: 22px;
+}
+
+.envelope-card {
+  position: relative;
+  overflow: visible !important;
+  border: none !important;
+  background: linear-gradient(180deg, #ffffff 0%, #eef7ff 65%, #dfeffc 100%) !important;
+  border-radius: 68px 74px 62px 66px / 52px 56px 46px 50px !important;
+  padding: 26px 26px 22px !important;
+  box-shadow:
+    0 16px 34px rgba(84, 142, 188, 0.22),
+    inset 0 -8px 18px rgba(164, 210, 245, 0.45),
+    inset 0 6px 14px rgba(255, 255, 255, 0.95) !important;
+  animation: cloud-envelope-bob 6s ease-in-out infinite;
+}
+
+.envelope-card:nth-child(2n) { animation-delay: 1.4s; }
+.envelope-card:nth-child(3n) { animation-delay: 2.8s; }
+
+/* Sculpted Fluffy Cloud Lobes Forming a Real Cloud Silhouette! */
+.envelope-card::before {
+  content: "";
+  position: absolute;
+  top: -22px;
+  left: 16%;
+  width: 44%;
+  height: 54px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 45%, #ffffff 55%, #edf7ff 100%);
+  box-shadow:
+    inset 0 5px 10px rgba(255, 255, 255, 0.95),
+    0 -4px 14px rgba(145, 198, 238, 0.16);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.envelope-card::after {
+  content: "";
+  position: absolute;
+  top: -15px;
+  right: 14%;
+  width: 38%;
+  height: 46px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 45%, #ffffff 55%, #ebf6ff 100%);
+  box-shadow: inset 0 4px 8px rgba(255, 255, 255, 0.92);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.envelope-card:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow:
+    0 24px 44px rgba(84, 142, 188, 0.30),
+    0 0 0 2px rgba(226, 152, 162, 0.45),
+    inset 0 -8px 18px rgba(164, 210, 245, 0.5) !important;
+}
+
+.envelope-flap {
+  position: relative;
+  z-index: 2;
+  height: 18px !important;
+  background: none !important;
+  border: none !important;
+  margin-top: -22px;
+  margin-bottom: 4px;
+}
+
+.envelope-body {
+  position: relative;
+  z-index: 2;
+  padding: 6px 4px 2px !important;
+  text-align: center;
+}
+
+.wax-seal {
+  background: radial-gradient(circle at 35% 30%, #e79aa4, #bf6774);
+  box-shadow: 0 4px 12px rgba(176, 94, 108, 0.42);
+  transform: translateY(-4px) !important;
+}
+
+html[data-theme="night"] .envelope-card {
+  background: linear-gradient(180deg, rgba(44, 54, 84, 0.94) 0%, rgba(28, 36, 58, 0.96) 100%) !important;
+  box-shadow:
+    0 16px 34px rgba(0, 0, 0, 0.5),
+    inset 0 -8px 18px rgba(120, 150, 210, 0.22),
+    inset 0 4px 10px rgba(255, 255, 255, 0.12) !important;
+}
+
+html[data-theme="night"] .envelope-card::before,
+html[data-theme="night"] .envelope-card::after {
+  background: radial-gradient(circle at 50% 45%, rgba(48, 59, 92, 0.96) 60%, rgba(36, 45, 72, 0.96) 100%);
+  box-shadow: none;
+}
+
+@keyframes cloud-envelope-bob {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-5px); }
+}
+
+/* Clean Pillowy Tabs & Panels (No pasted cloud image inside rectangles) */
+html[data-theme="day"] .puzzle-tab,
+html[data-theme="day"] .tmode-tab,
+html[data-theme="day"] .lang-card,
+html[data-theme="day"] .polyglot-quiz,
+html[data-theme="day"] .lb-row {
+  background: rgba(255, 253, 251, 0.88);
+  border: 1.5px solid rgba(204, 170, 176, 0.36);
+  border-radius: 26px;
+}
+
+html[data-theme="day"] .puzzle-tab.is-active,
+html[data-theme="day"] .tmode-tab.is-active {
+  background: linear-gradient(135deg, rgba(255, 245, 247, 0.96), rgba(242, 250, 255, 0.95));
+  border-color: #c98689;
+  box-shadow: 0 12px 28px rgba(198, 134, 140, 0.18);
+}
+
+html[data-theme="day"] .prism-bar {
+  background: rgba(255, 253, 251, 0.84);
+  border: 1.5px solid rgba(204, 170, 176, 0.34);
+  border-radius: 26px;
+}
+
+html[data-theme="day"] .stat-tile,
+html[data-theme="day"] .cipher-box,
+html[data-theme="day"] .morse-stage,
+html[data-theme="day"] .enc-box,
+html[data-theme="day"] .tp-active-box,
+html[data-theme="day"] .tp-piece-card,
+html[data-theme="day"] .tetris-word-box,
+html[data-theme="day"] .tetris-next-box,
+html[data-theme="day"] .ety-root-box,
+html[data-theme="day"] .reflection-q {
+  border-radius: 22px;
+  background: rgba(252, 249, 248, 0.9);
+  border: 1.5px solid rgba(194, 162, 168, 0.34);
+}
+
+/* Hero & Section Typography */
+html[data-theme="day"] .hero-eyebrow {
+  background: rgba(255, 252, 250, 0.84);
+  border: 1px solid rgba(196, 152, 158, 0.36);
+  color: #54424b;
+}
+
+html[data-theme="day"] .mirror-face {
+  background: linear-gradient(135deg, #5d3a46 0%, #8e5260 55%, #b5727b 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+html[data-theme="day"] .hero-lead {
+  color: #382c33;
+  background: rgba(255, 253, 251, 0.78);
+  backdrop-filter: blur(8px);
+  padding: 20px 24px;
+  border-radius: 28px;
+  border: 1px solid rgba(255, 255, 255, 0.9);
+}
+
+html[data-theme="day"] .section-title { color: #2f2229; }
+html[data-theme="day"] .section-kicker { color: #9e5a66; }
+html[data-theme="day"] .section-subtitle { color: #4d3e46; }
+
+html[data-theme="day"] .btn-primary {
+  background: linear-gradient(135deg, #dfb1ae 0%, #c68488 55%, #b26e77 100%);
+  color: #fffaf9;
+  box-shadow: 0 10px 24px rgba(178, 110, 119, 0.28);
+}
+
+html[data-theme="day"] .btn-ghost {
+  background: rgba(255, 252, 250, 0.88);
+  border-color: rgba(196, 146, 152, 0.55);
+  color: #3d2e36;
+}
+
+html[data-theme="day"] .btn-subtle {
+  background: rgba(255, 252, 250, 0.78);
+  border-color: rgba(196, 152, 158, 0.42);
+  color: #4f3e47;
+}
+
+html[data-theme="day"] .emblem-core {
+  background: radial-gradient(circle at 30% 25%, rgba(255, 253, 251, 0.95) 0%, rgba(252, 243, 245, 0.88) 100%);
+  border: 1.5px solid rgba(206, 162, 168, 0.48);
+  box-shadow: 0 18px 42px rgba(130, 92, 102, 0.14);
+}
+
+html[data-theme="day"] .orbit { border-color: rgba(196, 152, 158, 0.36); }
+html[data-theme="day"] .float-chip {
+  background: rgba(255, 253, 251, 0.92);
+  border: 1px solid rgba(196, 152, 158, 0.38);
+  border-radius: 16px;
+}
+
+html[data-theme="day"] .horizon-art svg { opacity: 0.12; }
+.horizon-art { height: 155px; overflow: hidden; }
+
+/* ---------------------------------------------------------------------
+   3. ENCHANTED ANIMATED WATERCOLOR CHARACTERS & SCENERY
+---------------------------------------------------------------------- */
+.utopia-canopy {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Per-Section Enchanted Scenery Layer (Never Clipped by Neighbor Sections!) */
+.section-enchanted-layer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.section > .container {
+  position: relative;
+  z-index: 2;
+}
+
+/* Drifting Sun & Clouds */
+.wc-sun-cloud {
+  position: absolute;
+  top: 66px;
+  left: 44%;
+  width: 340px;
+  height: auto;
+  opacity: 0.92;
+  filter: drop-shadow(0 8px 18px rgba(120, 165, 200, 0.2));
+  animation: sun-cloud-drift 16s ease-in-out infinite;
+}
+
+html[data-theme="night"] .wc-sun-cloud { opacity: 0.15; filter: saturate(0.4) brightness(0.6); }
+
+@keyframes sun-cloud-drift {
+  0%, 100% { transform: translate3d(-24px, 0px, 0) scale(1); }
+  50% { transform: translate3d(38px, -10px, 0) scale(1.03); }
+}
+
+/* Flickering Warm Vintage Street Lanterns */
+.wc-lantern {
+  position: absolute;
+  height: auto;
+  transform-origin: center top;
+  filter: drop-shadow(0 0 16px rgba(255, 198, 96, 0.72));
+  animation: lantern-glow 4.6s ease-in-out infinite;
+}
+
+.wc-lantern.utopia-left { left: 4px; }
+.wc-lantern.utopia-right { right: 4px; }
+
+@keyframes lantern-glow {
+  0%, 100% { transform: rotate(-2.2deg); filter: drop-shadow(0 0 14px rgba(255, 196, 88, 0.65)); }
+  50% { transform: rotate(2.2deg); filter: drop-shadow(0 0 24px rgba(255, 214, 118, 0.95)); }
+}
+
+/* Swaying Trees */
+.wc-tree {
+  position: absolute;
+  height: auto;
+  opacity: 0.94;
+  transform-origin: center bottom;
+  filter: drop-shadow(0 12px 24px rgba(74, 88, 66, 0.16));
+  animation: tree-breeze 8.5s ease-in-out infinite;
+}
+
+.wc-tree.utopia-right { right: -12px; }
+.wc-tree.utopia-left { left: -12px; }
+.wc-willow-hero { right: -8px !important; }
+
+html[data-theme="night"] .wc-tree { opacity: 0.42; filter: brightness(0.68); }
+
+@keyframes tree-breeze {
+  0%, 100% { transform: rotate(-1.5deg) translateY(0); }
+  50% { transform: rotate(1.7deg) translateY(-3px); }
+}
+
+/* Glowing Fairy Treehouse Hollow */
+.wc-treehouse {
+  position: absolute;
+  right: 10px;
+  height: auto;
+  filter: drop-shadow(0 0 22px rgba(255, 214, 128, 0.45));
+  animation: fairyhouse-pulse 5.2s ease-in-out infinite;
+}
+
+@keyframes fairyhouse-pulse {
+  0%, 100% { transform: scale(1); filter: drop-shadow(0 0 16px rgba(255, 214, 128, 0.35)); }
+  50% { transform: scale(1.02); filter: drop-shadow(0 0 28px rgba(255, 224, 140, 0.68)); }
+}
+
+/* Mushrooms, Gnomes, Fawns, Stag, Frog, Ferret, Waterfall+Swan */
+.wc-mushrooms,
+.wc-gnome,
+.wc-stag,
+.wc-ferret,
+.wc-frog,
+.wc-fawn,
+.wc-fawn-stand,
+.wc-waterfall {
+  position: absolute;
+  height: auto;
+  transform-origin: center bottom;
+  filter: drop-shadow(0 10px 18px rgba(72, 62, 52, 0.2));
+}
+
+.utopia-left.wc-mushrooms { left: 4px; animation: gentle-sway 6.2s ease-in-out infinite; }
+.utopia-right.wc-gnome { right: 12px; animation: gnome-bob 4.4s ease-in-out infinite; }
+.utopia-left.wc-gnome { left: 10px; animation: gnome-bob 4.8s ease-in-out infinite; }
+.utopia-left.wc-fawn { left: 8px; animation: fawn-breathe 5.2s ease-in-out infinite; }
+.utopia-right.wc-fawn-stand { right: 12px; animation: fawn-breathe 5.6s ease-in-out infinite; }
+.utopia-left.wc-stag { left: 8px; animation: fawn-breathe 6.4s ease-in-out infinite; }
+.utopia-right.wc-stag { right: 12px; animation: fawn-breathe 6.2s ease-in-out infinite; }
+.utopia-right.wc-ferret { right: 12px; animation: ferret-peek 3.8s ease-in-out infinite; }
+.utopia-left.wc-frog { left: 16px; animation: frog-hop 4.5s ease-in-out infinite; }
+.utopia-right.wc-waterfall { right: 6px; animation: water-shimmer 5.5s ease-in-out infinite; }
+
+@keyframes gentle-sway {
+  0%, 100% { transform: rotate(-1.5deg); }
+  50% { transform: rotate(1.5deg); }
+}
+
+@keyframes gnome-bob {
+  0%, 100% { transform: translateY(0) rotate(-2deg); }
+  50% { transform: translateY(-5px) rotate(2.5deg); }
+}
+
+@keyframes fawn-breathe {
+  0%, 100% { transform: scale(1) rotate(0deg); }
+  50% { transform: scale(1.025, 1.035) rotate(1.6deg); }
+}
+
+@keyframes ferret-peek {
+  0%, 100% { transform: translateY(0) rotate(-2deg); }
+  50% { transform: translateY(-8px) rotate(3deg); }
+}
+
+@keyframes frog-hop {
+  0%, 72%, 100% { transform: translateY(0) scale(1); }
+  82% { transform: translateY(-18px) scale(1.04, 0.96); }
+  90% { transform: translateY(0) scale(1.06, 0.92); }
+}
+
+@keyframes water-shimmer {
+  0%, 100% { transform: translateY(0); filter: drop-shadow(0 8px 18px rgba(74, 152, 206, 0.24)); }
+  50% { transform: translateY(-3px); filter: drop-shadow(0 12px 24px rgba(102, 186, 236, 0.42)); }
+}
+
+/* Squirrels & Hedgehogs */
+.wc-squirrel {
+  position: absolute;
+  height: auto;
+  will-change: transform;
+  z-index: 2;
+  filter: drop-shadow(0 8px 14px rgba(74, 52, 34, 0.22));
+}
+
+.wc-sq-left { left: 10px; }
+.wc-sq-right { right: 10px; }
+
+.wc-hedgehog {
+  position: absolute;
+  left: 0;
+  height: auto;
+  will-change: transform;
+  z-index: 2;
+  filter: drop-shadow(0 6px 12px rgba(74, 58, 42, 0.22));
+}
+
+/* Enchanted Watercolor Flyers (js/wildlife.js) */
+.wildlife-actor.enchanted-wcbird { width: 72px; opacity: 0.94; }
+.wildlife-actor.enchanted-wcfairy {
+  width: 118px;
+  opacity: 0.94;
+  filter: drop-shadow(0 0 14px rgba(255, 224, 166, 0.55));
+}
+.wildlife-actor.enchanted-wcfox { width: 138px; opacity: 0.95; }
+
+.wildlife-actor img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Swaying Hand-Painted Wildflower Meadow Strips */
+.wc-meadow-strip,
+.wc-section-meadow {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -4px;
+  display: flex;
+  align-items: flex-end;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.wc-meadow-img {
+  width: 52%;
+  min-width: 540px;
+  height: auto;
+  max-height: 150px;
+  object-fit: cover;
+  object-position: bottom;
+  transform-origin: center bottom;
+  animation: meadow-breeze 7s ease-in-out infinite;
+}
+
+.wc-meadow-flip {
+  transform: scaleX(-1);
+  animation: meadow-breeze-flip 7.6s ease-in-out infinite;
+}
+
+html[data-theme="night"] .wc-meadow-strip,
+html[data-theme="night"] .wc-section-meadow { opacity: 0.32; filter: brightness(0.65); }
+
+@keyframes meadow-breeze {
+  0%, 100% { transform: skewX(0deg) translateY(0); }
+  50% { transform: skewX(1.6deg) translateY(-2px); }
+}
+
+@keyframes meadow-breeze-flip {
+  0%, 100% { transform: scaleX(-1) skewX(0deg) translateY(0); }
+  50% { transform: scaleX(-1) skewX(-1.6deg) translateY(-2px); }
+}
+
+/* ---------------------------------------------------------------------
+   4. FRIEND GARDEN MEADOW + ANT TUNNELS + FOOTER + MODALS
+---------------------------------------------------------------------- */
+html[data-theme="day"] .garden-meadow-section {
+  background: linear-gradient(180deg, rgba(190, 228, 174, 0.25), rgba(134, 204, 104, 0.55));
+  border-top: 1.5px dashed rgba(138, 184, 120, 0.55);
+  padding-bottom: 18px;
+}
+
+html[data-theme="day"] .meadow-head p { color: #25402c; font-weight: 500; }
+
+.ant-world-wrap {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  line-height: 0;
+  cursor: pointer;
+  overflow: hidden;
+  border-top: 3px solid #7dc962;
+  box-shadow: inset 0 12px 24px rgba(0, 0, 0, 0.22);
+}
+
+#ant-world-canvas { display: block; width: 100%; height: 220px; }
+
+html[data-theme="day"] .site-footer {
+  background: linear-gradient(180deg, #4a2f1c 0%, #311d10 100%);
+  border-top: 2px solid rgba(235, 195, 150, 0.28);
+  color: #f9efe8;
+}
+
+html[data-theme="day"] .site-footer .footer-domain { color: #f7cfd4; }
+html[data-theme="day"] .site-footer .footer-brand p,
+html[data-theme="day"] .site-footer .footer-copy { color: #e6d5ca; }
+html[data-theme="day"] .site-footer .footer-living-note { color: #ffd6a5 !important; }
+html[data-theme="day"] .site-footer .footer-morse { color: #f7cfd4; }
+
+html[data-theme="day"] .site-footer .social-pill {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(247, 207, 212, 0.35);
+  color: #fff6f2;
+}
+html[data-theme="day"] .site-footer .social-pill svg { color: #f7cfd4; }
+html[data-theme="day"] .site-footer .social-pill:hover {
+  background: rgba(247, 207, 212, 0.24);
+  border-color: #f7cfd4;
+}
+
+html[data-theme="day"] .music-widget {
+  background: rgba(255, 253, 251, 0.94);
+  border: 1.5px solid rgba(206, 166, 172, 0.45);
+  box-shadow: 0 14px 32px rgba(104, 72, 82, 0.18);
+}
+
+.modal-backdrop { z-index: 200; }
+
+/* Responsive Harmony */
+@media (max-width: 1220px) {
+  .wc-tree, .wc-treehouse, .wc-waterfall { width: 190px !important; opacity: 0.76; }
+  .wc-sun-cloud { width: 230px; left: 40%; }
+  .wc-mushrooms, .wc-stag { width: 130px !important; }
+  .wc-fawn, .wc-fawn-stand { width: 96px !important; }
+}
+
+@media (max-width: 760px) {
+  .wc-tree, .wc-treehouse, .wc-waterfall { width: 122px !important; opacity: 0.68; }
+  .wc-lantern { width: 52px !important; }
+  .wc-sun-cloud { width: 175px; left: auto; right: 6px; top: 76px; }
+  .wc-mushrooms, .wc-stag { width: 92px !important; opacity: 0.78; }
+  .wc-fawn, .wc-fawn-stand, .wc-ferret, .wc-frog, .wc-gnome { width: 68px !important; opacity: 0.84; }
+  .wc-squirrel { width: 56px !important; }
+  .wc-hedgehog { width: 60px !important; }
+  .wc-meadow-img { min-width: 340px; max-height: 92px; }
+  .wildlife-actor.enchanted-wcfairy { width: 82px; }
+  .wildlife-actor.enchanted-wcfox { width: 96px; }
+
+  html[data-theme="day"] .site-header,
+  html[data-theme="day"] .site-nav {
+    background: #fcf8f7 !important;
+  }
+}

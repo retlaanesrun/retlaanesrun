@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="tr" data-theme="night">
+<html lang="tr" data-theme="day">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>retlaanesrun — Nursena Alter</title>
   <meta name="description" content="retlaanesrun.com — Nursena Alter'in kişisel dünyası: bulmacalar, tetris, sera, etimoloji, mektuplar ve Küçük Prens koyun atölyesi." />
-  <meta name="theme-color" content="#0c0a0e" />
+  <meta name="theme-color" content="#6ec6ff" />
 
   <!-- Typography: Editorial Serif + Warm Humanist Sans + Cipher Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -13,13 +13,17 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
 
   <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/utopia.css" />
 </head>
 <body>
-  <!-- Living Celestial & Firefly Background Canvas -->
+  <!-- Living Sky-Blue Clouds, Petals & Butterflies Canvas -->
   <canvas id="sky-canvas" aria-hidden="true"></canvas>
 
   <!-- Subtle Aura Glow Controlled by the Color Prism -->
   <div id="prism-aura" class="prism-aura" aria-hidden="true"></div>
+
+  <!-- Wonderland Trees, Leafy Branches, Squirrels & Grazing Cows -->
+  <div id="utopia-canopy" class="utopia-canopy" aria-hidden="true"></div>
 
   <!-- Friends' Hand-Drawn Transparent Flower Garden Along Page Margins -->
   <div id="garden-border-layer" class="garden-border-layer" aria-hidden="true"></div>
@@ -982,6 +986,12 @@
         <div class="garden-meadow" id="garden-meadow"></div>
       </div>
     </section>
+    <!-- =========================================================
+         SUBTERRANEAN ANT TUNNEL WORLD ("Karıncalar Tüneller Kazsın")
+    ========================================================== -->
+    <div class="ant-world-wrap" title="Toprağa tıklayarak karıncalara yeni tünel odası açabilirsin!">
+      <canvas id="ant-world-canvas" aria-label="Yeraltında tünel kazan karıncalar"></canvas>
+    </div>
   </main>
 
   <!-- Footer -->
@@ -1087,6 +1097,7 @@
   <script defer src="js/cloud-config.js"></script>
   <script defer src="js/cloud.js"></script>
   <script defer src="js/sky.js"></script>
+  <script defer src="js/utopia.js"></script>
   <script defer src="js/garden.js"></script>
   <script defer src="js/wildlife.js"></script>
   <script defer src="js/music.js"></script>

@@ -72,12 +72,14 @@
     });
 
     // ---------------------------------------------------------------
-    // 1) NIGHT / DAY THEME TOGGLE
+    // 1) DAYLIGHT WONDERLAND / MOONLIT FAIRY NIGHT THEME TOGGLE
     // ---------------------------------------------------------------
     const themeToggle = document.getElementById("theme-toggle");
-    const savedTheme = localStorage.getItem("retla_theme");
+    const savedTheme = localStorage.getItem("retla_theme_v2");
     if (savedTheme === "day" || savedTheme === "night") {
       document.documentElement.setAttribute("data-theme", savedTheme);
+    } else {
+      document.documentElement.setAttribute("data-theme", "day");
     }
 
     if (themeToggle) {
@@ -85,7 +87,7 @@
         const curr = document.documentElement.getAttribute("data-theme");
         const next = curr === "day" ? "night" : "day";
         document.documentElement.setAttribute("data-theme", next);
-        localStorage.setItem("retla_theme", next);
+        localStorage.setItem("retla_theme_v2", next);
       });
     }
 
